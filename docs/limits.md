@@ -56,7 +56,7 @@ Each sits behind an adapter. The logic behind them is real and tested; the conne
 
 ## 5. Evidence and security
 
-- **The reading table is measured on recorded AI answers, not a live run.** A live re-run needs a Groq key and a free-tier window; neither was available at submission. The comparison logic, the arithmetic checks and the refusal to guess are real code; the reader's answers are fixtures in `data/recorded/`.
+- **The reading table is measured on recorded AI answers, not a complete live run.** On 14 Dec 2026 the live reader reproduced the same totals on every photo the free Groq tier allowed before its limit ran out (11 of 24 in the final paced run, 20 of 24 earlier), and read the demo photo live. A full live re-measure needs a paid tier or a fresh daily quota. The comparison logic, the arithmetic checks and the refusal to guess are real code; the stored answers are fixtures in `data/recorded/`.
 - **No cost-per-case number exists.** We did not price it and will not invent one. The marginal cost is two API calls and a few seconds of Tesseract; the real cost is the operator's time, and that needs a real CSC's volumes.
 - **Encryption protects a stolen backup, not a compromised server.** The Fernet key comes from `KHATA_KEY` or a `0600` file beside the photos — so anyone who can read the disk can read both. A production key belongs in a KMS.
 - **No penetration test, no load test.** The append-only event log and the approval gate are tested; the deployment is not hardened.
