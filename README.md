@@ -175,7 +175,7 @@ Still to be checked with real people before any real use: the current text of s.
 | Reading | Groq (`qwen/qwen3.8-27b`), Tesseract 5 with Hindi data, OpenCV for straightening and table cells, rapidfuzz |
 | Explaining | Groq (`openai/gpt-oss-120b`) with a numbers check, fixed Hindi sentences otherwise; macOS Hindi voice, offline |
 | Documents | Jinja2 templates → WeasyPrint PDF, Noto Sans Devanagari |
-| Privacy | Photos, PDFs and voice files encrypted at rest (Fernet); hidden photo data (like GPS) removed; only the last 4 digits of Aadhaar kept |
+| Privacy | Photos, PDFs and voice files encrypted with Fernet; the key comes from `KHATA_KEY` or a `0600` key file beside them, so anyone who can read the disk can read both — a production key belongs in a KMS; hidden photo data (like GPS) removed; only the last 4 digits of Aadhaar kept |
 | Frontend | React, TypeScript, Vite, Tailwind, TanStack Query |
 | Tests | pytest (420) |
 
@@ -214,4 +214,4 @@ A Groq key is optional (`export GROQ_API_KEY=…`). Without it, the sample photo
 
 ## Limits
 
-A hackathon prototype: one state (UP), one record format, printed records only, made-up data, a demo sign-in, and simulated government and bank systems. The share rules are illustrative and not checked by a lawyer. Heirs under 18 aren't handled yet. **Not legal or financial advice.**
+A hackathon prototype: one state (UP), one record format, printed records only, made-up data, a demo sign-in, and simulated government and bank systems. The share rules follow the official s.108 text but are not checked by a lawyer, and a batch of petitions challenging that section is pending in the Allahabad High Court. Heirs under 18 aren't handled yet. Encryption at rest protects a stolen backup, not a compromised server. **Not legal or financial advice.**
