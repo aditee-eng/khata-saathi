@@ -108,7 +108,7 @@ def heir_view(db: Session, token: str, session: str | None) -> dict:
         "share_words": f"{s.numerator} part out of {s.denominator}" if s else "",
         "reason": share.reason, "section": share.section, "status": c.status,
         "flags": share.flags, "legal_aid": LEGAL_AID,
-        "contested": "This rule is challenged in the Allahabad High Court and has not been amended. You can object, and free legal aid is available.",
+        "contested": "This rule is challenged in the Allahabad High Court. You can object, and free legal aid is available.",
         "can_answer": case.state in KIND_FOR and KIND_FOR[case.state] == c.draft_kind,
     }
 

@@ -7,7 +7,7 @@
 ### 1. Is this legal advice?
 
 **No — it computes a default and says so.** Every share screen carries *"Default position under the Code as it stands, not a ruling"*, the rule book carries `lawyer_checked: false`, and tiers 3 and 4 refuse to file.
-**Show:** the shares screen; `backend/rules/up_v1.yaml:8`.
+**Show:** the shares screen; `backend/rules/up_v1.yaml:9`.
 
 ### 2. What happens when s.108 changes?
 

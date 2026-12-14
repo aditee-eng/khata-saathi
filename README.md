@@ -18,7 +18,7 @@ Khata Saathi tells the family which one it is, carries the routine cases all the
 |---|---|
 | **Real code, real output** | Two readers compared field by field · triage · share rules with citations · paper checks · the approval gate · append-only event log · tracking logic · new-record check · valuation range · Hindi explanation, checked for invented numbers · encrypted storage |
 | **Simulated, and labelled on screen** | Land record lookup, filing at the tehsil, stage updates (one scripted delay), OTP SMS, WhatsApp, the bank. Each sits behind an adapter: swap the adapter, keep the logic |
-| **Not tested — at all** | No tehsil, bank, lawyer or family has used this. One state (UP), one record format, printed records only, made-up data. Every gap and what would close it: [`docs/limits.md`](docs/limits.md) |
+| **Not tested — at all** | No tehsil, bank, lawyer or family has used this. One state (UP), one record format, printed records only, made-up data. The gaps, and what would close each: [`docs/limits.md`](docs/limits.md) |
 | **Legally load-bearing** | Shares follow s.108 as it stands; `lawyer_checked: false`. A batch of petitions challenging ss.108–110 is pending in the Allahabad High Court, with the State ordered to answer and fined for not doing so — no judgment as of 14 Dec 2026 ([`docs/legal/s108-sources.md`](docs/legal/s108-sources.md)) |
 | **Evidence** | 351 values from 24 photos, and **422 automated tests** |
 

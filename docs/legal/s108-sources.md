@@ -69,4 +69,5 @@ Sources: LiveLaw, 15 Jan 2026 (`livelaw.in/.../up-revenue-code-allahabad-high-co
 1. Whether the batch was decided after September 2026 — **re-check before any real use**.
 2. Whether any interim order affects a pending mutation while the petitions are pending.
 3. ss.110 and 112 (preference to male heirs and unmarried daughters; effect of a widow's remarriage) — the app does not model these; a lawyer should say whether they change the four-tier triage.
-4. The tehsil's own practice where the recorded holder died before 2016 (pre-Act text applied to the succession, not the filing).
+4. Third gender heirs are named in this section (spouse, issue, sibling) but the app has no kind for them, so such a case cannot be entered at all — see `docs/limits.md`.
+5. The tehsil's own practice where the recorded holder died before 2016 (pre-Act text applied to the succession, not the filing).

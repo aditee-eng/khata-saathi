@@ -76,7 +76,12 @@ def test_left_out_heir_is_told_and_can_still_object(app, web):
     phone = TestClient(app)
     h = signed_in_heir(phone, links["sunita"])
     v = ok(phone.get(f"/api/heir/{links['sunita']}/view", headers=h))
-    assert not v["has_share"] and "challenged" in v["contested"]
+    assert not v["has_share"]
+    # The excluded heir is told one thing, exactly: the rule is challenged. It must not claim the section
+    # is unamended — s.108 was substituted in 2016 and amended in 2020 (docs/legal/s108-sources.md).
+    assert v["contested"] == (
+        "This rule is challenged in the Allahabad High Court. You can object, and free legal aid is available."
+    )
     assert phone.post(f"/api/heir/{links['sunita']}/answer", headers=h, json={"answer": "approved"}).status_code == 422
     ok(phone.post(f"/api/heir/{links['sunita']}/answer", headers=h, json={"answer": "objected", "reason": "I want my share"}))
     c = ok(web.get(u))

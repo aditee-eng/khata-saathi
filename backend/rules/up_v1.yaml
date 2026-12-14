@@ -3,6 +3,8 @@
 # (vaad.up.nic.in consolidated PDF, last updated 05-03-2021) and India Code on 2026-12-14:
 # s.108 substituted by U.P. Act 4 of 2016 s.83; "third gender" inserted by U.P. Act 28 of
 # 2020 s.9. U.P. Act 20 of 2026 amends s.80(8) only. Sources: docs/legal/s108-sources.md.
+# The official text also names third gender heirs (spouse, issue, sibling). The app has no
+# such kind, so they cannot be entered at all — a gap listed in docs/limits.md, not a share.
 version: up_v1
 state: Uttar Pradesh
 law: "UP Revenue Code, 2006"

@@ -3,6 +3,8 @@
 **Record with the wifi off.** Nothing in this script depends on a live call, and saying so on camera is worth more than any feature.
 **What you need open:** `http://localhost:8100`, signed in as `anita` / `2468`. One extra window for the heir's phone page. A second tab on the scenario list.
 
+**Length:** 3:30 as written. If the submission caps the video at 3:00, take cut items 1–3 and tighten the papers beat — do not shorten the disagreement or Sunita's page.
+
 **Rule for the whole recording:** every number you say is either on screen or comes from `docs/legal/s108-sources.md` or the README evidence table. Nothing else.
 
 ---
