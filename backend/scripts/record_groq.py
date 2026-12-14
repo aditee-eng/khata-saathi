@@ -10,6 +10,7 @@ from pathlib import Path
 
 from PIL import Image
 
+from app import env  # noqa: F401  (.env, so a script sees the same key as the server)
 from app.extract.vision_reader import RECORDED, GroqReader, ReaderUnavailable, picture_id
 
 SAMPLES = Path(__file__).resolve().parents[2] / "data" / "samples"

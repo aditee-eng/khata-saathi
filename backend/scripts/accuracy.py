@@ -6,6 +6,7 @@ from pathlib import Path
 
 from PIL import Image
 
+from app import env  # noqa: F401  (.env, so a script sees the same key as the server)
 from app.extract.compare import compare, tidy
 from app.extract.ocr_reader import OcrReader
 from app.extract.schema import EMPTY, ReadKhatauni
