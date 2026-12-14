@@ -1,6 +1,7 @@
 # Demo script — 3:30 (cut list takes it to 2:30)
 
 **Record with the wifi off.** Nothing in this script depends on a live call, and saying so on camera is worth more than any feature.
+**If `.env` holds a Groq key, move it aside first** (`mv .env .env.off`): with a key set and no network, each photo read tries Groq for up to 60 s before falling back, and the explanation does the same. Without the key the recorded answers are instant and the screen says `RECORDED`. Put it back after the recording.
 **What you need open:** `http://localhost:8100`, signed in as `anita` / `2468`. One extra window for the heir's phone page. A second tab on the scenario list.
 
 **Length:** 3:30 as written. If the submission caps the video at 3:00, take cut items 1–3 and tighten the papers beat — do not shorten the disagreement or Sunita's page.
