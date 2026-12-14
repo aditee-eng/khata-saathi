@@ -41,10 +41,10 @@ Each sits behind an adapter. The logic behind them is real and tested; the conne
 |---|---|---|
 | **One state: Uttar Pradesh** | The rule book is `up_v1.yaml`; no other state's succession law is modelled | A second rule book per state, with a lawyer's check for each |
 | **One record format: printed khatauni** | No computerised print-out layouts, no Bhulekh screenshots, no Urdu or English records | More labelled samples; the readers are layout-driven, so this is data work, not a rewrite |
-| **Heirs under 18 are not handled** | A minor's guardian share, and whether that is Tier 1 or Tier 4, is unresolved — the app routes such cases to a person | A UP revenue lawyer's opinion, then a rule and tests |
-| **SS.110 and 112 not modelled** | Preference among heirs and the effect of a widow's remarriage can change a share; the app does not apply them | Lawyer review of the rule book, then new clauses and tests |
+| **Heirs under 18 are not handled** | There is no age field on a person, so the app cannot tell a minor heir from an adult: it would give the minor the same share and wait for them to agree on their own phone. Only the operator spotting a child stops it | A UP revenue lawyer's opinion on the guardian's share and who signs, then an age field, a guardian role and tests |
+| **Only s.108(2) clauses (a)–(d), with s.108(1), are modelled** | A widow who had already remarried before the succession is excluded (s.108(1)(iv)), but the sections around it — a woman's inherited interest passing on death, marriage or remarriage (s.109), and the preference rules (s.110, s.112) — are not applied. Female heirs carry a "may end under s.109" flag instead of an answer | Lawyer review of ss.109–112, then new clauses and tests |
 | **Clauses (e)–(o) of s.108 not modelled** | Remote collaterals return `needs_lawyer` instead of a guess | Same as above — extend the YAML, keep the refusal as the fallback |
-| **English/Hindi only** | No other Indian language in the interface | Translation work; the i18n boundary exists but is thin |
+| **English and Hindi only** | The interface is English with Hindi content; there is no translation layer, so adding a language is UI work, not a switch | A language pass (string catalogue + fonts) with someone who speaks the target language |
 
 ## 4. Legal
 

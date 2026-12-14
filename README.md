@@ -32,7 +32,7 @@ Khata Saathi tells the family which one it is, carries the routine cases all the
 
 > These rows are measured on **recorded** AI answers, not a fresh live run: a live re-run needs a Groq key and a free-tier window, and neither was available at submission time. The comparison, the arithmetic checks and the refusal to guess are the real code; only the reader's answers are fixtures in `data/recorded/`. Re-run: `cd backend && uv run python -m scripts.accuracy`.
 
-The vision AI never leaves a field blank: when it's unsure it still writes something plausible (रामदुलारी → रमदुलारी). **The second reader is what makes it safe.** The full demo was run twice in a row with the internet blocked, from the photo to the bank file.
+The vision AI never leaves a field blank: when it's unsure it still writes something plausible (रामदुलारी → रमदुलारी). **The second reader is what makes it safe.** Two full runs from photo to bank file, on a freshly created database, are logged in [`docs/verify/2026-12-14-run.log`](docs/verify/2026-12-14-run.log). With no AI key set the reader makes no network call at all and falls back to the recorded answers, labelled **RECORDED** on screen.
 
 ---
 
@@ -210,7 +210,7 @@ git clone <this repo> && cd khata-saathi
 ```
 Open `http://localhost:8000` and sign in as **anita**, PIN **2468** (demo operator). Click **Ram Pal, from the photo**.
 
-A Groq key is optional (`export GROQ_API_KEY=…`). Without it, the sample photos use recorded Groq answers, marked **RECORDED**.
+A Groq key is optional: `export GROQ_API_KEY=…`, or one line `GROQ_API_KEY=…` in a `.env` file at the repo root (gitignored; a real environment variable wins). Without it, the sample photos use recorded Groq answers, marked **RECORDED**.
 
 ## Limits
 
