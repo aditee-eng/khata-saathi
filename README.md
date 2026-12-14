@@ -32,7 +32,7 @@ Khata Saathi tells the family which one it is, carries the routine cases all the
 
 > Measured on the **recorded** Groq answers in `data/recorded/` — the free tier's limit ran out before all 24 photos could be read live. On 14 Dec 2026 a live re-read reproduced these exact totals on **every photo the limit allowed** (11 of 24 in the final paced run, 20 of 24 in an earlier one), and the demo's own photo was read live in 11 s — reader note **LIVE**, same 0.3500 vs 0.8500 disagreement. The comparison, the arithmetic checks and the refusal to guess are the real code; only the reader's stored answers are fixtures. Re-run: `cd backend && uv run python -m scripts.accuracy`.
 
-The vision AI never leaves a field blank: when it's unsure it still writes something plausible (रामदुलारी → रमदुलारी). **The second reader is what makes it safe.** Two full runs from photo to bank file, on a freshly created database, are logged in [`docs/verify/2026-12-14-run.log`](docs/verify/2026-12-14-run.log). With no AI key set the reader makes no network call at all and falls back to the recorded answers, labelled **RECORDED** on screen.
+The vision AI never leaves a field blank: when it's unsure it still writes something plausible (रामदुलारी → रमदुलारी). **The second reader is what makes it safe.** Two full runs from photo to bank file, on a freshly created database, with the vision reader **live**, are logged in [`docs/verify/2026-12-14-run.log`](docs/verify/2026-12-14-run.log). With no key set the same demo needs no network at all: the reader falls back to the recorded answers, labelled **RECORDED** on screen.
 
 ---
 
