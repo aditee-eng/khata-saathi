@@ -12,6 +12,28 @@ Khata Saathi tells the family which one it is, carries the routine cases all the
   <img src="docs/screenshots/1-review.png" width="720" alt="Two readers read a land record photo; where they disagree, the operator decides">
 </p>
 
+## Is it real? — 30 seconds
+
+| | |
+|---|---|
+| **Real code, real output** | Two readers compared field by field · triage · share rules with citations · paper checks · the approval gate · append-only event log · tracking logic · new-record check · valuation range · Hindi explanation, checked for invented numbers · encrypted storage |
+| **Simulated, and labelled on screen** | Land record lookup, filing at the tehsil, stage updates (one scripted delay), OTP SMS, WhatsApp, the bank. Each sits behind an adapter: swap the adapter, keep the logic |
+| **Not tested — at all** | No tehsil, bank, lawyer or family has used this. One state (UP), one record format, printed records only, made-up data. Every gap and what would close it: [`docs/limits.md`](docs/limits.md) |
+| **Legally load-bearing** | Shares follow s.108 as it stands; `lawyer_checked: false`. A batch of petitions challenging ss.108–110 is pending in the Allahabad High Court, with the State ordered to answer and fined for not doing so — no judgment as of 14 Dec 2026 ([`docs/legal/s108-sources.md`](docs/legal/s108-sources.md)) |
+| **Evidence** | 351 values from 24 photos, and **422 automated tests** |
+
+### The reading, measured on 24 made-up photos
+
+| | Right | Wrong | Left blank |
+|---|---|---|---|
+| Groq vision alone | 339 | 12 | 0 |
+| Tesseract alone | 316 | 1 | 34 |
+| **Both, compared** | **290 filled in, all right** | **0 wrong values got through unchecked** | 61 sent to a person |
+
+> These rows are measured on **recorded** AI answers, not a fresh live run: a live re-run needs a Groq key and a free-tier window, and neither was available at submission time. The comparison, the arithmetic checks and the refusal to guess are the real code; only the reader's answers are fixtures in `data/recorded/`. Re-run: `cd backend && uv run python -m scripts.accuracy`.
+
+The vision AI never leaves a field blank: when it's unsure it still writes something plausible (रामदुलारी → रमदुलारी). **The second reader is what makes it safe.** The full demo was run twice in a row with the internet blocked, from the photo to the bank file.
+
 ---
 
 ## The problem
@@ -145,28 +167,6 @@ Same name, extra surname → same-person affidavit. Close but not equal (रम�
 
 Confidence (0–10) comes from the number of sales, how recent they are, how far apart their prices are, how similar they are, and whether the papers agree on the area. Every reason is printed.
 
-## Results so far
-
-On **24 made-up printed khatauni photos (351 values)**, including blurred, tilted and badly-added-up ones:
-
-| | Right | Wrong | Left blank |
-|---|---|---|---|
-| Groq vision alone | 339 | 12 | 0 |
-| Tesseract alone | 316 | 1 | 34 |
-| **Both, compared** | **290 filled in, all right** | **0 wrong values got through unchecked** | 61 sent to a person |
-
-The vision AI never leaves a field blank: when it's unsure it still writes something plausible (रामदुलारी → रमदुलारी). The second reader is what makes it safe.
-
-Also: **420 automated tests**, and the full demo run twice in a row with the internet blocked, from the photo to the bank file.
-
-## What's real and what's simulated
-
-| Real | Simulated (labelled on screen) |
-|---|---|
-| Photo reading (two readers), name matching, triage, share rules, paper checks, form drafting, the approval gate, the event log, tracking logic, the new-record check, the value engine, the Hindi explanation and voice, encrypted storage | Land record lookup, filing at the tehsil, stage updates (one scripted delay), OTP SMS, WhatsApp, the bank. These systems have no open connection. Each sits behind an adapter: swap the adapter, keep the logic |
-
-Still to be checked with real people before any real use: the current text of s.108 (an amendment is reported and the section is challenged in court), the tehsil's paper list, normal stage times, settlement costs, and a bank's own checklist. They are all marked `[TO VALIDATE]` in the code and on screen.
-
 ## Tech stack
 
 | Part | Uses |
@@ -177,7 +177,7 @@ Still to be checked with real people before any real use: the current text of s.
 | Documents | Jinja2 templates → WeasyPrint PDF, Noto Sans Devanagari |
 | Privacy | Photos, PDFs and voice files encrypted with Fernet; the key comes from `KHATA_KEY` or a `0600` key file beside them, so anyone who can read the disk can read both — a production key belongs in a KMS; hidden photo data (like GPS) removed; only the last 4 digits of Aadhaar kept |
 | Frontend | React, TypeScript, Vite, Tailwind, TanStack Query |
-| Tests | pytest (420) |
+| Tests | pytest (422) |
 
 The prototype uses the simple version of each part. In production these would become Postgres, a durable workflow engine, a task queue, a vector index for law citations, and Bhashini for Indian-language voice.
 
@@ -214,4 +214,4 @@ A Groq key is optional (`export GROQ_API_KEY=…`). Without it, the sample photo
 
 ## Limits
 
-A hackathon prototype: one state (UP), one record format, printed records only, made-up data, a demo sign-in, and simulated government and bank systems. The share rules follow the official s.108 text but are not checked by a lawyer, and a batch of petitions challenging that section is pending in the Allahabad High Court. Heirs under 18 aren't handled yet. Encryption at rest protects a stolen backup, not a compromised server. **Not legal or financial advice.**
+A hackathon prototype: one state (UP), one record format, printed records only, made-up data, a demo sign-in, and simulated government and bank systems. The share rules follow the official s.108 text but are not checked by a lawyer, and a batch of petitions challenging that section is pending in the Allahabad High Court. Heirs under 18 aren't handled yet. Encryption at rest protects a stolen backup, not a compromised server. **The full list — every gap, what would close it, and who would have to be asked — is in [`docs/limits.md`](docs/limits.md).** **Not legal or financial advice.**

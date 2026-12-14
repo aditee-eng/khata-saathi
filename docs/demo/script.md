@@ -94,7 +94,7 @@
 
 **Final line, to camera:**
 
-> "AI reads and explains. Plain code decides. 420 tests. Six families. One state, made-up data, nothing here is legal advice."
+> "AI reads and explains. Plain code decides. 422 tests. Six families. One state, made-up data, nothing here is legal advice."
 
 ---
 
@@ -117,7 +117,7 @@ Cut in this order, and only if you need the time:
 | "Default under the Code, not a ruling" | "It calculates the legal shares" |
 | "No field test yet" | "Validated with farmers" |
 | "Filed at the tehsil is simulated" | "We file it" |
-| "420 automated tests" | "Production ready" |
+| "422 automated tests" | "Production ready" |
 
 ## If a judge interrupts
 
