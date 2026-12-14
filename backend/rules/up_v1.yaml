@@ -1,13 +1,14 @@
 # Default order of succession to a MALE landholder, UP Revenue Code 2006, s.108.
-# ILLUSTRATIVE: not yet checked by a lawyer.
-# Clause letters follow secondary sources for the text after Act 4 of 2016. The 2015 text on
-# igrsup.gov.in puts "married daughter" in clause (d). Check the current official text.
+# NOT checked by a lawyer. Clause letters and quotations checked against the official text
+# (vaad.up.nic.in consolidated PDF, last updated 05-03-2021) and India Code on 2026-12-14:
+# s.108 substituted by U.P. Act 4 of 2016 s.83; "third gender" inserted by U.P. Act 28 of
+# 2020 s.9. U.P. Act 20 of 2026 amends s.80(8) only. Sources: docs/legal/s108-sources.md.
 version: up_v1
 state: Uttar Pradesh
 law: "UP Revenue Code, 2006"
 lawyer_checked: false
 status: current_default        # current_default | proposed
-disclaimer: "Default position, not a ruling. Rule under amendment and court challenge."
+disclaimer: "Default position under the Code as it stands, not a ruling. The rule is challenged in the Allahabad High Court."
 
 # Walked in order. The first group with a living, eligible person takes everything, in equal shares.
 groups:
