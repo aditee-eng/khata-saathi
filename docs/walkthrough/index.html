@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khata Saathi — one photograph, a bank-ready file, and where the app stops</title>
+  <meta name="description" content="A guided prototype: how Khata Saathi reads a village land record with two readers, asks every heir, and hands a careful file to the bank.">
+  <meta name="theme-color" content="#255437">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23255437'/%3E%3Ctext x='32' y='47' font-family='sans-serif' font-size='40' font-weight='700' text-anchor='middle' fill='%23f6eedb'%3E%E0%A4%96%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#act-1">Skip to the walkthrough</a>
+
+  <header class="masthead">
+    <div class="masthead__strip">
+      <span>Tech4Bharat 2026 <b>·</b> 1.2 Land records</span>
+      <span>Guided prototype <b>·</b> sample case <b>·</b> made-up data</span>
+    </div>
+    <div class="masthead__bar wrap">
+      <a class="brand" href="#top" aria-label="Khata Saathi home">
+        <span class="brand__hi" lang="hi">खाता साथी</span>
+        <span class="brand__en">Khata Saathi</span>
+      </a>
+      <nav class="acts" aria-label="Chapters">
+        <a href="#act-1" data-nav="1"><i>01</i><span>Photo</span></a>
+        <a href="#act-2" data-nav="2"><i>02</i><span>Family</span></a>
+        <a href="#act-3" data-nav="3"><i>03</i><span>Sunita</span></a>
+        <a href="#act-4" data-nav="4"><i>04</i><span>Papers</span></a>
+        <a href="#act-5" data-nav="5"><i>05</i><span>Ledger</span></a>
+        <a href="#act-6" data-nav="6"><i>06</i><span>Bank</span></a>
+      </nav>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+  </header>
+
+  <main id="top">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="kicker"><span>Guided walkthrough</span> <span>2 minutes</span></p>
+          <h1>
+            The record says<br>
+            Ram Pal owns<br>
+            <span class="h1-mark">0.8 hectares.</span>
+            <span class="h1-dead">Ram Pal died in 2019.</span>
+          </h1>
+          <p class="hero__lead">
+            One photograph. Two readers that must agree. Every heir asked on their own phone.
+            A ledger that refuses to be edited. This is how a village <em>khatauni</em> becomes a
+            bank-ready file — and where the app stops.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--solid" href="#act-1">Open the file <span aria-hidden="true">↓</span></a>
+            <a class="link-arrow" href="#whats-real">What’s real, what’s simulated</a>
+          </div>
+          <p class="fineprint">
+            This page reproduces the working app’s screens on a sample case. Every name, plot and
+            price is made up. The real engine runs locally with tests — link at the end.
+          </p>
+        </div>
+
+        <figure class="casefile" aria-label="Sample case file">
+          <div class="casefile__photo">
+            <img src="assets/khatauni.png" alt="A made-up village khatauni (land record) photographed on paper, showing plot areas in hectares." width="720" height="540">
+            <span class="stamp stamp--data">MADE-UP DATA</span>
+          </div>
+          <figcaption class="docket">
+            <div class="docket__head">
+              <span>Case file · 01</span>
+              <span>Kalpitpur</span>
+            </div>
+            <dl>
+              <div><dt>Khata no.</dt><dd>00147</dd></div>
+              <div><dt>Record holder</dt><dd lang="hi">रामपाल <small>Ram Pal</small></dd></div>
+              <div><dt>Total area</dt><dd>0.8000 ha</dd></div>
+              <div><dt>Plots</dt><dd>112 · 113/2 · 208</dd></div>
+              <div><dt>Record status</dt><dd class="rust">Holder died 2019</dd></div>
+            </dl>
+            <div class="docket__foot">
+              <span class="dot"></span> Photo → confirmed record → bank file
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================== 01 PHOTO ============================== -->
+    <section class="act" id="act-1" data-act="1">
+      <div class="wrap">
+        <header class="act__head reveal">
+          <p class="act__no">01 <span>/ The photograph</span></p>
+          <h2>Two readers read one paper. <span class="h2-break">They disagree.</span></h2>
+          <p class="act__lead">
+            A vision model reads the photo. A local OCR scanner reads it too — offline, on the same
+            machine. Their answers are compared field by field before anything is saved. Where they
+            differ, a person decides.
+          </p>
+        </header>
+
+        <div class="reader-stage reveal">
+          <div class="reader-stage__photo">
+            <div class="scanframe">
+              <img src="assets/khatauni.png" alt="The sample khatauni photo, with a scanning line moving over it." width="720" height="540">
+              <span class="scanline" aria-hidden="true"></span>
+              <span class="scanframe__tag">plots[0].area_ha</span>
+              <span class="scanframe__pin" aria-hidden="true"></span>
+            </div>
+            <p class="caption">The whole input: one phone photograph. No Bhulekh login, no API.</p>
+          </div>
+
+          <div class="reader-stage__read">
+            <p class="panel-label">Same field · plot 112 · area (ha)</p>
+            <div class="readers">
+              <div class="reader reader--ai">
+                <span class="reader__kind">Reader A · vision AI</span>
+                <strong class="reader__value">0.3500</strong>
+                <span class="reader__note">reads the photo like a person would</span>
+              </div>
+              <div class="reader reader--vs" aria-hidden="true">vs</div>
+              <div class="reader reader--ocr">
+                <span class="reader__kind">Reader B · OCR scanner</span>
+                <strong class="reader__value">0.8500</strong>
+                <span class="reader__note">local · offline · reads the shapes</span>
+              </div>
+            </div>
+
+            <div class="disagree">
+              <span class="tag tag--rust">Disagreement</span>
+              <span>A person is asked. Nothing is filled in until someone confirms.</span>
+            </div>
+
+            <p class="prompt">You are the operator at the desk. What does the paper say?</p>
+            <div class="choices">
+              <button class="btn btn--choice" type="button" data-choose="ai">Confirm 0.3500 <small>the AI</small></button>
+              <button class="btn btn--choice" type="button" data-choose="ocr">Confirm 0.8500 <small>the scanner</small></button>
+            </div>
+
+            <div class="result" id="reader-result" aria-live="polite">
+              <p class="result__hint">Pick one to see what the app records. The system never picks for you.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="evidence-note reveal">
+          Measured on 24 labelled photos, <strong>live on 15 December 2026</strong>: the compared
+          output filled <strong>290 values right</strong>, sent <strong>61 to a person</strong>, and let
+          <strong>0 wrong values through unchecked</strong>. The vision model alone was wrong 12
+          times. The second reader is what makes it safe.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================== 02 FAMILY ============================== -->
+    <section class="act act--tint" id="act-2" data-act="2">
+      <div class="wrap">
+        <header class="act__head reveal">
+          <p class="act__no">02 <span>/ The family</span></p>
+          <h2>The record has been<br>out of date since 2019.</h2>
+          <p class="act__lead">
+            It still names Ram Pal, who died without a will. Five people have an interest: his
+            widow, his two sons, his two daughters. Under the default rule — s.108(2)(a) of the UP
+            Revenue Code, 2006 — four get a quarter each. Sunita, married, gets nothing.
+          </p>
+        </header>
+
+        <div class="family reveal" role="group" aria-label="Ram Pal's family tree">
+          <div class="family__parents">
+            <div class="person person--dead">
+              <span class="person__role">Record holder</span>
+              <strong lang="hi">रामपाल <small>Ram Pal</small></strong>
+              <span class="person__note">died 2019 · no will · still on the khatauni</span>
+            </div>
+            <div class="person">
+              <span class="person__role">Widow</span>
+              <strong lang="hi">शांति देवी <small>Shanti Devi</small></strong>
+              <span class="person__note">gets 1/4</span>
+            </div>
+          </div>
+
+          <div class="family__line" aria-hidden="true"></div>
+          <p class="family__label">Their children · per stirpes, an equal share each</p>
+
+          <div class="family__kids">
+            <div class="person">
+              <span class="person__role">Son</span>
+              <strong lang="hi">महेश <small>Mahesh</small></strong>
+              <span class="person__note">was refused a loan in 2026</span>
+              <span class="share">1/4</span>
+            </div>
+            <div class="person">
+              <span class="person__role">Son</span>
+              <strong lang="hi">सुरेश <small>Suresh</small></strong>
+              <span class="person__note">lives in Surat · private link on his own phone</span>
+              <span class="share">1/4</span>
+            </div>
+            <div class="person">
+              <span class="person__role">Daughter</span>
+              <strong lang="hi">पूजा <small>Pooja</small></strong>
+              <span class="person__note">unmarried · gets 1/4</span>
+              <span class="share">1/4</span>
+            </div>
+            <div class="person person--out">
+              <span class="person__role">Daughter</span>
+              <strong lang="hi">सुनीता <small>Sunita</small></strong>
+              <span class="person__note">married · excluded by the default rule</span>
+              <span class="share share--zero">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="law-strip reveal">
+          <div>
+            <p class="law-strip__cite">s.108(2)(a) · UP Revenue Code, 2006</p>
+            <p class="law-strip__say">Default position under the law, <strong>not a ruling</strong>. The rule book is versioned data; a lawyer has not signed it off.</p>
+          </div>
+          <div class="law-strip__case">
+            <span class="tag tag--rust">Under challenge</span>
+            <p>Allahabad High Court, Lucknow Bench: the State was ordered to answer and fined ₹50,000 for a “woefully lacking” affidavit (6 Aug 2026). No judgment found up to 14 Dec 2026.</p>
+          </div>
+        </div>
+
+        <p class="turn reveal">
+          <a class="link-arrow link-arrow--big" href="#act-3">Open Sunita’s phone to see what she is told <span aria-hidden="true">→</span></a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================== 03 SUNITA ============================== -->
+    <section class="act act--dark" id="act-3" data-act="3">
+      <div class="wrap">
+        <header class="act__head reveal">
+          <p class="act__no">03 <span>/ Sunita’s phone</span></p>
+          <h2>The person left out is told privately, in her language.</h2>
+          <p class="act__lead">
+            Each heir gets a private link and a one-time code. They see only their own share.
+            Sunita’s page does not hide the rule — it names it, says it is challenged in court, and
+            says where free legal aid is. And the button to object is always there.
+          </p>
+        </header>
+
+        <div class="sunita reveal">
+          <div class="phone-wrap">
+            <div class="phone" aria-label="Sunita's private page, reproduced">
+              <div class="phone__notch" aria-hidden="true"></div>
+              <div class="phone__screen">
+                <p class="phone__brand">Khata Saathi</p>
+                <p class="phone__sub" lang="hi">जमीन के रिकॉर्ड के बारे में आपका निजी लिंक <span>· Your private link about the land record</span></p>
+                <h3 class="phone__hi" lang="hi">नमस्ते सुनीता</h3>
+                <p class="phone__big">Under the current rule, you get no share</p>
+                <p class="phone__law">s.108(2)(a) heirs exist (widow, unmarried daughter and the male lineal descendants in the male line, per stirpes). An earlier clause excludes every later clause.</p>
+                <p class="phone__court">This rule is under amendment and challenged in court. You can object, and free legal aid is available.</p>
+                <div class="phone__buttons">
+                  <button type="button" class="phone__btn phone__btn--green" id="sunita-told">I have been told · <span lang="hi">मुझे बता दिया गया</span></button>
+                  <button type="button" class="phone__btn" id="sunita-object">I object · <span lang="hi">मुझे आपत्ति है</span></button>
+                </div>
+                <div class="phone__help">
+                  <p>Free legal help · <span lang="hi">मुफ़्त कानूनी सहायता</span></p>
+                  <ul>
+                    <li>District Legal Services Authority (DLSA), at the district court: free legal help if eligible</li>
+                    <li>NALSA legal aid helpline: 15100</li>
+                    <li>Lok Adalat: free mediation, through the DLSA</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <p class="phone__caption">Her page, word for word. The court sentence is pinned by a test.</p>
+          </div>
+
+          <div class="objection" id="objection-result" aria-live="polite">
+            <p class="panel-label">What happens next</p>
+            <p class="objection__default">Tap <b>I object</b> or <b>I have been told</b> on her phone. This is the branch that decides whether the file moves at all.</p>
+          </div>
+        </div>
+
+        <p class="evidence-note evidence-note--dark reveal">
+          The demo family says yes, and the case files. The objection button still exists because the
+          system must be able to stop. A later “agree” under family pressure cannot clear an objection
+          — only agreed mediation can.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================== 04 PAPERS ============================== -->
+    <section class="act" id="act-4" data-act="4">
+      <div class="wrap">
+        <header class="act__head reveal">
+          <p class="act__no">04 <span>/ The papers</span></p>
+          <h2>The papers disagree<br>before the family does.</h2>
+          <p class="act__lead">
+            Every paper is checked against every other: names across scripts, father’s names,
+            missing heirs, ID names, plots, dates. Fixes are drafted from fixed templates. A name is
+            never merged on its own — रामेश and राजेश share a father’s name, so close names go to a
+            person.
+          </p>
+        </header>
+
+        <div class="papers reveal">
+          <div class="issue" data-issue="name">
+            <div class="issue__top">
+              <span class="tag tag--rust">Open problem · name</span>
+              <span class="issue__where">extra surname on one paper</span>
+            </div>
+            <p class="issue__compare"><span>khatauni</span> <b lang="hi">रामपाल</b> <i>vs</i> <span>death certificate</span> <b>Ram Pal Singh</b></p>
+            <p class="issue__fix">Fix: same-person affidavit — these two spellings are the same person.</p>
+            <div class="issue__actions">
+              <button type="button" class="btn btn--small issue__btn" data-fix="name">Draft the affidavit</button>
+              <span class="issue__status" aria-live="polite">Not drafted yet</span>
+            </div>
+          </div>
+
+          <div class="issue" data-issue="register">
+            <div class="issue__top">
+              <span class="tag tag--rust">Open problem · missing paper</span>
+              <span class="issue__where">family register</span>
+            </div>
+            <p class="issue__compare"><span>needed</span> <b>Parivar register extract</b> <i>from</i> <span>panchayat secretary</span></p>
+            <p class="issue__fix">The family tree cannot be checked against a register that is not in the file.</p>
+            <div class="issue__actions">
+              <button type="button" class="btn btn--small issue__btn" data-fix="register">Add the paper</button>
+              <span class="issue__status" aria-live="polite">Missing</span>
+            </div>
+          </div>
+
+          <aside class="gate">
+            <p class="panel-label">The filing gate</p>
+            <p class="gate__title">Nothing is filed until all of this is true</p>
+            <ul class="gate__list">
+              <li>No open objection</li>
+              <li>No open paper mistake</li>
+              <li>Every heir has answered <b>this exact draft</b></li>
+              <li>An heir with a share has approved <b>this exact draft</b></li>
+              <li>The land revenue receipt is attached</li>
+            </ul>
+            <p class="gate__foot">Only the state machine moves the case. The AI never does.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 05 LEDGER ============================== -->
+    <section class="act act--tint" id="act-5" data-act="5">
+      <div class="wrap">
+        <header class="act__head reveal">
+          <p class="act__no">05 <span>/ The ledger</span></p>
+          <h2>The ledger cannot be edited.<br>Not even by us.</h2>
+          <p class="act__lead">
+            Every move writes an event row. The database itself refuses to change or delete one.
+            Approvals are tied to the exact draft a person saw, so a new draft needs a new
+            “yes”. Go ahead — try to tamper with it.
+          </p>
+        </header>
+
+        <div class="ledger-stage reveal">
+          <div class="ledger">
+            <div class="ledger__head">
+              <span>events · case 01</span>
+              <span>append-only</span>
+            </div>
+            <ol class="ledger__rows">
+              <li><span class="mono">01</span> photo uploaded <em>case 1 · DOCS_UPLOADED</em></li>
+              <li><span class="mono">02</span> readers disagree <em>0.3500 vs 0.8500 · flagged</em></li>
+              <li><span class="mono">03</span> operator confirmed <em>plot 112 · 0.3500</em></li>
+              <li><span class="mono">04</span> papers checked <em>1 problem fixed</em></li>
+              <li><span class="mono">05</span> every heir answered <em>this exact draft</em></li>
+              <li><span class="mono">06</span> Mahesh approved <em>share-holder · this draft</em></li>
+              <li class="ledger__sim"><span class="mono">07</span> filed <em>MUT/2026/00001 · SIMULATED</em></li>
+              <li class="ledger__sim"><span class="mono">08</span> new khatauni checked <em>7 lines · MUTATED</em></li>
+            </ol>
+          </div>
+
+          <div class="tamper">
+            <p class="panel-label">Real database · real answer</p>
+            <pre class="tamper__code" aria-hidden="true"><span class="c-dim">$</span> UPDATE events
+    SET actor = 'tamper'
+    WHERE id = 1;</pre>
+            <button type="button" class="btn btn--solid btn--tamper" id="tamper-btn">Try to edit the log</button>
+            <pre class="tamper__out" id="tamper-out" aria-live="polite"></pre>
+            <p class="tamper__note">Copied from the verification run on the real SQLite file. The append-only log is tested; the tehsil filing beside it is simulated.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 06 VALUE ============================== -->
+    <section class="act" id="act-6" data-act="6">
+      <div class="wrap">
+        <header class="act__head reveal">
+          <p class="act__no">06 <span>/ The value &amp; the hand-off</span></p>
+          <h2>A range with its reasons.<br>Never one confident number.</h2>
+          <p class="act__lead">
+            The base is circle rate × area. Nearby sales adjust it, weighted by how many there are.
+            Fewer than three sales and it leans on the base alone — and prints <strong>Low</strong>
+            confidence instead of hiding it. A valuation must not flatter a borrower into a loan
+            they cannot carry.
+          </p>
+        </header>
+
+        <div class="value-stage reveal">
+          <div class="valuation">
+            <div class="valuation__top">
+              <span class="tag tag--line">Made-up sales</span>
+              <span class="tag tag--rust">[TO VALIDATE with a branch]</span>
+            </div>
+            <p class="valuation__big">₹8,00,000</p>
+            <p class="valuation__sub">Range <b>₹8,00,000 – ₹8,00,000</b> · base only · <b>2 nearby sales</b></p>
+            <div class="valuation__conf">
+              <span class="conf-low">Confidence Low</span>
+              <span>safe loan about <b>₹4,80,000</b> · pledgeable once mutation is complete</span>
+            </div>
+            <ul class="valuation__reasons">
+              <li><span>Comparable sales</span><b>2</b></li>
+              <li><span>Recency</span><b>middle sale 1.2 years old</b></li>
+              <li><span>Spread</span><b>prices differ by 4.1%</b></li>
+              <li><span>Similarity</span><b>same village and land type</b></li>
+              <li><span>Record quality</span><b>papers agree on the area</b></li>
+            </ul>
+          </div>
+
+          <div class="bankfile">
+            <div class="bankfile__paper" aria-hidden="true">
+              <span class="bankfile__clip"></span>
+              <p class="bankfile__title">One file for the bank</p>
+              <ul>
+                <li>Record summary</li>
+                <li>Papers with fingerprints</li>
+                <li>Timeline</li>
+                <li>Value range &amp; confidence</li>
+              </ul>
+              <span class="stamp stamp--small">RECEIVED · SIMULATED</span>
+            </div>
+            <p class="bankfile__note">
+              It supports the lender’s own valuer and lawyer. It is not a valuation certificate,
+              and the app never decides who owns land — revenue authorities and courts do.
+            </p>
+          </div>
+        </div>
+
+        <p class="turn reveal">
+          <a class="link-arrow link-arrow--big" href="#whats-real">What is real, and what is not <span aria-hidden="true">↓</span></a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================== WHAT'S REAL ============================== -->
+    <section class="act act--real" id="whats-real">
+      <div class="wrap">
+        <header class="act__head reveal">
+          <p class="act__no">Appendix <span>/ The honest page</span></p>
+          <h2>What is real —<br>and what is not.</h2>
+        </header>
+
+        <div class="real-grid reveal">
+          <div class="real-col real-col--yes">
+            <h3><span class="mark mark--yes">✓</span> Real code, real output</h3>
+            <ul>
+              <li>Two readers compared field by field, disagreement sent to a person</li>
+              <li>Triage and shares from a cited, versioned rule book</li>
+              <li>Paper checks across scripts and documents</li>
+              <li>Per-heir private consent and the approval gate</li>
+              <li>Append-only event log, enforced by the database</li>
+              <li>Valuation range, confidence and printed reasons</li>
+              <li>Hindi explanation checked for invented numbers</li>
+            </ul>
+          </div>
+          <div class="real-col">
+            <h3><span class="mark mark--sim">◐</span> Simulated, and labelled</h3>
+            <ul>
+              <li>Land-record lookup</li>
+              <li>Filing at the tehsil</li>
+              <li>Stage updates</li>
+              <li>OTP / SMS and WhatsApp</li>
+              <li>The bank’s receipt</li>
+            </ul>
+            <p>Each sits behind an adapter. The logic behind it is real and tested; the connection is not.</p>
+          </div>
+          <div class="real-col">
+            <h3><span class="mark mark--no">–</span> Not done yet</h3>
+            <ul>
+              <li>No field test — no tehsil, bank, lawyer or family has used it</li>
+              <li>One state (UP), one record format, printed records only</li>
+              <li>Third-gender heirs and minors are not handled</li>
+              <li>Survey maps (<em>naksha</em>) are not read; boundary disputes stop at Tier 4</li>
+              <li>No cost-per-case number; pricing is not invented</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="numbers reveal" aria-label="Evidence">
+          <div><strong>24 / 24</strong><span>photos read live, 15 Dec 2026</span></div>
+          <div><strong>0</strong><span>wrong values through unchecked</span></div>
+          <div><strong>426</strong><span>automated tests passing</span></div>
+          <div><strong>0.3500 ≠ 0.8500</strong><span>caught by the second reader</span></div>
+        </div>
+
+        <div class="closing reveal">
+          <p class="closing__line">The app prepares the case. <strong>It never decides ownership.</strong></p>
+          <div class="closing__links">
+            <a class="btn btn--solid" href="https://github.com/aditee-eng/khata-saathi" target="_blank" rel="noopener">Read the code<span aria-hidden="true">↗</span></a>
+            <a class="btn" href="https://github.com/aditee-eng/khata-saathi/blob/main/docs/verify/2026-12-14-run.log" target="_blank" rel="noopener">The verification log<span aria-hidden="true">↗</span></a>
+            <a class="btn" href="https://github.com/aditee-eng/khata-saathi/blob/main/docs/limits.md" target="_blank" rel="noopener">The limits<span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="fineprint">
+            Guided prototype · reproduces the working app’s screens on a made-up sample case · not
+            legal or financial advice. Working engine, tests and evidence:
+            <a href="https://github.com/aditee-eng/khata-saathi" target="_blank" rel="noopener">github.com/aditee-eng/khata-saathi</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap site-foot__row">
+      <span><b lang="hi">खाता साथी</b> · Khata Saathi</span>
+      <span>Tech4Bharat 2026 · 1.2 Land records · Guided prototype, made-up data</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
