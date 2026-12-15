@@ -10,13 +10,14 @@ from pathlib import Path
 
 from PIL import Image
 
-from app import env  # noqa: F401  (.env, so a script sees the same key as the server)
+from app import env  # .env, so a script sees the same key as the server
 from app.extract.vision_reader import RECORDED, GroqReader, ReaderUnavailable, picture_id
 
 SAMPLES = Path(__file__).resolve().parents[2] / "data" / "samples"
 
 
 def main() -> None:
+    env.load_env()
     reader = GroqReader()
     pictures = sorted(SAMPLES.glob("ram_pal_*.png")) + sorted((SAMPLES / "labelled").glob("*.png"))
     for png in pictures:

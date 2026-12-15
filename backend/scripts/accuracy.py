@@ -1,16 +1,19 @@
 """How good are the two readers, and does comparing them catch the mistakes? Uses the 24 labelled records."""
 
 import json
+import os
+import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
 from PIL import Image
 
-from app import env  # noqa: F401  (.env, so a script sees the same key as the server)
+from app import env  # .env, so a script sees the same key as the server
+from app import groq
 from app.extract.compare import compare, tidy
 from app.extract.ocr_reader import OcrReader
 from app.extract.schema import EMPTY, ReadKhatauni
-from app.extract.vision_reader import ReaderUnavailable, read_with_ai
+from app.extract.vision_reader import GroqReader, ReaderUnavailable, read_with_ai
 
 LABELLED = Path(__file__).resolve().parents[2] / "data" / "samples" / "labelled"
 
@@ -25,19 +28,34 @@ def fields(k: ReadKhatauni) -> dict[str, str | None]:
     return out
 
 
-def score() -> dict:
+def score(pause: float = 0.0, retry_wait: float = 0.0) -> dict:
+    """Score all labelled photos. No sleeping by default: pacing belongs to main(), not to tests."""
     ocr = OcrReader()
     tally: dict[str, Counter] = defaultdict(Counter)
     unflagged_wrong, sources = [], Counter()
-    for png in sorted(LABELLED.glob("*.png")):
+    pictures = sorted(LABELLED.glob("*.png"))
+    for n, png in enumerate(pictures):
+        if n and pause:
+            time.sleep(pause)  # free-tier burst limits: one picture every 15s, no fallback surprise
         truth = fields(ReadKhatauni.model_validate_json((LABELLED / f"{png.stem}.truth.json").read_text(encoding="utf-8")))
         image = Image.open(png)
         try:
             ai = read_with_ai(image)
+            if ai.source != "LIVE" and groq.has_key():
+                if retry_wait:
+                    time.sleep(retry_wait)  # a burst limit is not an answer: give the live reader one more try
+                ai = read_with_ai(image)
+                if ai.source != "LIVE":
+                    try:  # say why the live reader was not used, so a mixed run cannot pass as a live one
+                        GroqReader().read(image)
+                    except ReaderUnavailable as e:
+                        print(f"{png.stem:22} fallback reason: {e}", flush=True)
             sources[f"{ai.source}: {ai.detail}"] += 1
+            print(f"{png.stem:22} {ai.source}", flush=True)
             a = ai.khatauni
         except ReaderUnavailable as e:
             sources[f"none: {e}"] += 1
+            print(f"{png.stem:22} NONE", flush=True)
             a = EMPTY
         b = ocr.read(image)
         for name, got in (("AI reader", fields(a)), ("Text scanner", fields(b))):
@@ -59,7 +77,8 @@ def score() -> dict:
 
 
 def main() -> None:
-    s = score()
+    env.load_env()
+    s = score(pause=float(os.environ.get("ACCURACY_PAUSE_SECONDS", "15")), retry_wait=30)
     for name, counts in s["tally"].items():
         print(f"{name:20}", ", ".join(f"{k} {v}" for k, v in counts.items()))
     print("AI answers came from:", s["sources"])

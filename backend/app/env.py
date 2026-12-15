@@ -20,4 +20,5 @@ def load_env(path: Path | None = None) -> None:
                 os.environ.setdefault(key.strip(), value.strip().strip("'\""))
 
 
-load_env()
+# Deliberately not called here: importing the module must never read the real .env (tests import
+# it, and a key re-injected mid-test turns mocked readers into live calls). Callers invoke it.

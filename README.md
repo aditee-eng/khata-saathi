@@ -20,7 +20,7 @@ Khata Saathi tells the family which one it is, carries the routine cases all the
 | **Simulated, and labelled on screen** | Land record lookup, filing at the tehsil, stage updates (one scripted delay), OTP SMS, WhatsApp, the bank. Each sits behind an adapter: swap the adapter, keep the logic |
 | **Not tested — at all** | No tehsil, bank, lawyer or family has used this. One state (UP), one record format, printed records only, made-up data. The gaps, and what would close each: [`docs/limits.md`](docs/limits.md) |
 | **Legally load-bearing** | Shares follow s.108 as it stands; `lawyer_checked: false`. A batch of petitions challenging ss.108–110 is pending in the Allahabad High Court, with the State ordered to answer and fined for not doing so — no judgment as of 14 Dec 2026 ([`docs/legal/s108-sources.md`](docs/legal/s108-sources.md)) |
-| **Evidence** | 351 values from 24 photos, and **422 automated tests** |
+| **Evidence** | 351 values from 24 photos, and **426 automated tests** |
 
 ### The reading, measured on 24 made-up photos
 
@@ -177,7 +177,7 @@ Confidence (0–10) comes from the number of sales, how recent they are, how far
 | Documents | Jinja2 templates → WeasyPrint PDF, Noto Sans Devanagari |
 | Privacy | Photos, PDFs and voice files encrypted with Fernet; the key comes from `KHATA_KEY` or a `0600` key file beside them, so anyone who can read the disk can read both — a production key belongs in a KMS; hidden photo data (like GPS) removed; only the last 4 digits of Aadhaar kept |
 | Frontend | React, TypeScript, Vite, Tailwind, TanStack Query |
-| Tests | pytest (422) |
+| Tests | pytest (426) |
 
 The prototype uses the simple version of each part. In production these would become Postgres, a durable workflow engine, a task queue, a vector index for law citations, and Bhashini for Indian-language voice.
 

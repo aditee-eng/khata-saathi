@@ -443,7 +443,7 @@ def test_nothing_wrong_goes_through_unflagged_on_the_labelled_records():
 
 
 def test_env_file_is_read_but_never_wins(tmp_path, monkeypatch):
-    from app.server import load_env
+    from app.env import load_env
     f = tmp_path / ".env"
     f.write_text("# c\nKHATA_T1=one\nKHATA_T2='two'\nEMPTY=\nbad line\n")
     monkeypatch.setenv("KHATA_T1", "already")
