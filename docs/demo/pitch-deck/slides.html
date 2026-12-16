@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Khata Saathi — pitch deck slides</title>
+<style>
+  @font-face { font-family:"Baloo 2"; src:url("../../walkthrough/assets/fonts/baloo-2-latin-800-normal.woff2") format("woff2"); font-weight:800; font-display:block; }
+  @font-face { font-family:"Baloo 2"; src:url("../../walkthrough/assets/fonts/baloo-2-latin-700-normal.woff2") format("woff2"); font-weight:700; font-display:block; }
+  @font-face { font-family:"Baloo 2"; src:url("../../walkthrough/assets/fonts/baloo-2-devanagari-700-normal.woff2") format("woff2"); font-weight:700; font-display:block; unicode-range:U+0900-097F; }
+  @font-face { font-family:"Montserrat"; src:url("../../walkthrough/assets/fonts/montserrat-latin-400-normal.woff2") format("woff2"); font-weight:400; font-display:block; }
+  @font-face { font-family:"Montserrat"; src:url("../../walkthrough/assets/fonts/montserrat-latin-500-normal.woff2") format("woff2"); font-weight:500; font-display:block; }
+  @font-face { font-family:"Montserrat"; src:url("../../walkthrough/assets/fonts/montserrat-latin-600-normal.woff2") format("woff2"); font-weight:600; font-display:block; }
+  @font-face { font-family:"Montserrat"; src:url("../../walkthrough/assets/fonts/montserrat-latin-700-normal.woff2") format("woff2"); font-weight:700; font-display:block; }
+
+  :root{
+    --sky:#d3e5f0; --paper:#fdf6e7; --paper2:#f8eed9;
+    --ink:#3a2326; --green:#2f613c; --green-deep:#255437;
+    --mustard:#f3b94c; --rust:#b83b26; --salmon:#f7d6ce;
+    --line:2.5px solid #3a2326;
+    --shadow:5px 5px 0 rgba(58,35,38,.88);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;width:1920px;height:1080px;overflow:hidden;background:var(--sky);}
+  body{font-family:"Montserrat",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;}
+  .slide{width:1920px;height:1080px;position:relative;overflow:hidden;padding:54px 80px 0;display:none;flex-direction:column;background:var(--sky);}
+  .slide.on{display:flex;}
+  .stage{position:relative;z-index:2;display:flex;flex-direction:column;flex:1;min-height:0;}
+
+  /* hills */
+  .hills{position:absolute;left:0;right:0;bottom:0;height:190px;z-index:1;pointer-events:none;}
+  .hills svg{width:100%;height:100%;display:block;}
+
+  /* type */
+  .kicker{display:inline-block;background:var(--mustard);border:var(--line);border-radius:6px;padding:6px 18px 5px;font-weight:700;font-size:15.5px;letter-spacing:.075em;text-transform:uppercase;box-shadow:4px 4px 0 var(--ink);margin-bottom:15px;align-self:flex-start;}
+  h1{font-family:"Baloo 2","Noto Sans Devanagari",cursive;font-weight:800;font-size:55px;line-height:1.03;color:var(--green-deep);margin:0 0 22px;letter-spacing:-.005em;}
+  h1 .hi{font-weight:700;}
+  .b{font-weight:700;}
+  .muted{opacity:.72;}
+
+  /* boxes */
+  .card{background:var(--paper);border:var(--line);border-radius:16px;box-shadow:var(--shadow);}
+  .mustard{background:var(--mustard);}
+  .salmon{background:var(--salmon);}
+  .green{background:var(--green-deep);color:#fdf6e7;}
+  .rust{background:var(--rust);color:#fdf6e7;}
+  .green h2,.green h3,.rust h2,.rust h3{color:#fffaf0;}
+  .arrow{font-weight:700;color:var(--ink);font-size:26px;line-height:1;flex:none;align-self:center;}
+
+  /* slides 1 */
+  .s1-top{display:flex;justify-content:space-between;gap:30px;position:relative;z-index:2;}
+  .s1-copy{width:1180px;flex:none;}
+  .s1-title{font-family:"Baloo 2",cursive;font-weight:800;font-size:98px;line-height:.95;color:var(--ink);margin:2px 0 16px;letter-spacing:-.01em;}
+  .s1-sub{font-size:24px;line-height:1.48;font-weight:500;margin:0 0 20px;max-width:1130px;}
+  .pills{display:flex;gap:18px;}
+  .pill{display:inline-block;border:var(--line);border-radius:9px;padding:7px 20px 6px;font-weight:700;font-size:20px;box-shadow:4px 4px 0 var(--ink);}
+  .pill.dark{background:var(--ink);color:#fdf6e7;}
+  .s1-art{width:610px;height:340px;flex:none;margin-top:8px;}
+  .s1-art svg{width:100%;height:100%;display:block;}
+  .s1-problem{margin-top:8px;position:relative;z-index:2;}
+  .label-green{font-weight:700;font-size:19px;letter-spacing:.06em;color:var(--green);margin:0 0 12px;text-transform:uppercase;}
+  .chain8{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 32px;position:relative;}
+  .step{position:relative;background:var(--paper);border:var(--line);border-radius:14px;box-shadow:var(--shadow);padding:13px 18px;font-size:20px;line-height:1.3;min-height:82px;display:flex;flex-direction:column;justify-content:center;font-weight:500;}
+  .step b{font-weight:700;}
+  .step.salmon{background:var(--salmon);}
+  .step.rust{background:var(--rust);color:#fdf6e7;font-weight:600;}
+  .step:not(:nth-child(4n))::after{content:"→";position:absolute;right:-28px;top:50%;transform:translateY(-54%);font-size:24px;font-weight:700;color:var(--ink);}
+  .who{font-size:20px;line-height:1.5;margin:20px 0 0;max-width:1700px;}
+  .s1-foot{position:relative;z-index:2;display:flex;gap:30px;justify-content:space-between;margin-top:16px;font-size:15px;font-weight:600;letter-spacing:.02em;}
+  .s1-foot span{opacity:.86;}
+
+  /* slide 2 */
+  .s2-grid{display:flex;gap:44px;flex:1;min-height:0;}
+  .s2-map{width:940px;flex:none;position:relative;height:640px;}
+  .s2-map svg.lines{position:absolute;inset:0;width:100%;height:100%;}
+  .actor{position:absolute;background:var(--paper);border:var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px 18px;font-size:19px;line-height:1.28;}
+  .actor b{font-weight:700;}
+  .family{position:absolute;left:280px;top:295px;width:430px;background:var(--rust);color:#fff7ee;border:var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px 24px;text-align:center;}
+  .family b{display:block;font-family:"Baloo 2",cursive;font-weight:800;font-size:34px;line-height:1;margin-bottom:6px;}
+  .family span{font-size:20px;font-weight:500;}
+  .s2-right{display:flex;flex-direction:column;gap:16px;flex:1;}
+  .s2-item{background:var(--paper);border:var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px 22px;font-size:20px;line-height:1.38;}
+  .s2-item .cap{font-weight:700;}
+  .s2-hyp{margin-top:auto;background:var(--mustard);border:var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px 24px;}
+  .s2-hyp h3{font-family:"Baloo 2",cursive;font-weight:800;font-size:27px;margin:0 0 8px;}
+  .s2-hyp p{margin:0;font-size:20px;line-height:1.4;font-weight:500;}
+
+  /* slide 3 */
+  .pipe{display:flex;gap:0;align-items:stretch;margin-bottom:22px;position:relative;z-index:2;}
+  .pstep{flex:1;background:var(--paper);border:var(--line);border-radius:13px;box-shadow:var(--shadow);padding:14px 18px;font-weight:700;font-size:21px;display:flex;align-items:center;gap:10px;}
+  .pstep.active{background:var(--green-deep);color:#fdf6e7;}
+  .pstep .ic{font-size:20px;}
+  .pipe .arrow{padding:0 10px;}
+  .s3-cols{display:flex;gap:30px;flex:1;min-height:0;}
+  .s3-left{width:1000px;flex:none;padding:20px 24px 22px;}
+  .s3-left h2,.s3-right h2{font-family:"Baloo 2",cursive;font-weight:800;font-size:29px;margin:0 0 12px;line-height:1.1;}
+  table.src{width:100%;border-collapse:collapse;font-size:19px;line-height:1.32;}
+  table.src th{text-align:left;background:#efe3cf;font-weight:700;padding:9px 12px;border:1.5px solid #b9a893;font-size:18px;}
+  table.src td{padding:11px 12px;border:1.5px solid #cdbda8;vertical-align:middle;}
+  table.src td:first-child{font-weight:600;}
+  .s3-right{flex:1;display:flex;flex-direction:column;gap:10px;}
+  .operator{background:var(--mustard);border:var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px 20px;font-size:20px;line-height:1.32;font-weight:600;}
+  .operator b{font-weight:700;}
+  .rlabel{font-family:"Baloo 2",cursive;font-weight:800;font-size:27px;margin:6px 0 2px;}
+  .rbox{background:var(--paper);border:var(--line);border-radius:13px;box-shadow:var(--shadow);padding:13px 20px;font-size:19px;line-height:1.35;font-weight:500;}
+  .rbox.mustard{background:var(--mustard);}
+  .rbox.green{background:var(--green-deep);color:#fdf6e7;}
+  .rbox.rust{background:var(--rust);color:#fdf6e7;}
+  .s3-down{font-size:20px;font-weight:700;text-align:center;line-height:.7;margin:-1px 0;opacity:.85;}
+  .s3-note{font-size:15.5px;font-weight:600;margin-top:4px;line-height:1.35;}
+
+  /* slide 4 */
+  .s4-cols{display:flex;gap:28px;align-items:stretch;flex:1;min-height:0;}
+  .s4-left{width:370px;flex:none;background:var(--mustard);border:var(--line);border-radius:16px;box-shadow:var(--shadow);padding:24px 24px;}
+  .s4-left h2{font-family:"Baloo 2",cursive;font-weight:800;font-size:31px;margin:0 0 10px;}
+  .s4-left ul{margin:0;padding:0 0 0 22px;font-size:20px;line-height:1.42;}
+  .s4-left li{margin-bottom:9px;}
+  .s4-left .any{margin:14px 0 0;font-size:19.5px;line-height:1.4;border-top:2px dashed rgba(58,35,38,.45);padding-top:12px;}
+  .s4-mid{width:610px;flex:none;display:flex;flex-direction:column;gap:14px;justify-content:center;}
+  .tier{border:var(--line);border-radius:14px;box-shadow:var(--shadow);padding:15px 22px;min-height:108px;display:flex;flex-direction:column;justify-content:center;flex:1;}
+  .tier h3{font-family:"Baloo 2",cursive;font-weight:800;font-size:28px;margin:0 0 2px;line-height:1.05;}
+  .tier p{margin:0;font-size:19.5px;line-height:1.32;font-weight:500;}
+  .tier.t1{background:var(--green-deep);color:#fdf6e7;}
+  .tier.t2{background:var(--mustard);}
+  .tier.t3{background:var(--salmon);}
+  .tier.t4{background:var(--rust);color:#fdf6e7;}
+  .tier.t1 h3,.tier.t4 h3{color:#fffaf0;}
+  .s4-right{flex:1;display:flex;flex-direction:column;gap:18px;justify-content:center;}
+  .s4-right .card{padding:20px 24px;}
+  .s4-right h3{font-family:"Baloo 2",cursive;font-weight:800;font-size:28px;margin:0 0 8px;line-height:1.08;}
+  .s4-right p{margin:0;font-size:19.5px;line-height:1.42;font-weight:500;}
+  .s4-right .mustard{background:var(--mustard);}
+  .small-tag{display:inline-block;font-size:15.5px;font-weight:700;letter-spacing:.04em;background:var(--paper);border:2px solid var(--ink);border-radius:5px;padding:4px 10px;margin-top:12px;text-transform:uppercase;}
+
+  /* slide 5 */
+  .s5-cols{display:flex;gap:30px;flex:1;min-height:0;}
+  .s5-left{width:1010px;flex:none;padding:22px 26px;}
+  .s5-left h2{font-family:"Baloo 2",cursive;font-weight:800;font-size:30px;margin:0 0 12px;}
+  .mismatch{display:flex;align-items:flex-start;gap:16px;margin-bottom:10px;font-size:20px;line-height:1.32;}
+  .mlabel{flex:none;width:205px;background:var(--mustard);border:2px solid var(--ink);border-radius:7px;padding:5px 10px;font-weight:700;font-size:18.5px;line-height:1.16;}
+  .mval{padding-top:3px;font-weight:500;}
+  .mval .hi{font-weight:700;}
+  .mval .bad{color:var(--rust);font-weight:700;}
+  .fixbar{margin-top:8px;background:var(--green-deep);color:#fdf6e7;border:var(--line);border-radius:13px;padding:15px 20px;font-size:20px;line-height:1.36;font-weight:500;}
+  .s5-right{flex:1;display:flex;gap:20px;align-items:flex-start;}
+  .phone{width:190px;height:355px;flex:none;background:var(--ink);border:var(--line);border-radius:26px;padding:18px 13px 12px;display:flex;flex-direction:column;align-items:center;margin-top:4px;box-shadow:var(--shadow);}
+  .phone .screen{width:100%;height:100%;background:var(--paper);border-radius:14px;padding:12px 9px;display:flex;flex-direction:column;align-items:center;gap:9px;}
+  .phone .bar{width:70%;height:9px;border-radius:6px;background:var(--ink);opacity:.8;margin-bottom:6px;}
+  .phone .ln{width:88%;height:8px;border-radius:5px;background:#c9b9a2;}
+  .phone .btn{width:84%;height:34px;border-radius:8px;margin-top:5px;}
+  .phone .btn.g{background:#7cbf4f;}
+  .phone .btn.y{background:var(--mustard);}
+  .phone .dot{width:46px;height:46px;border-radius:50%;background:var(--ink);margin-top:auto;}
+  .s5-cards{flex:1;display:flex;flex-direction:column;gap:12px;}
+  .s5-card{background:var(--paper);border:var(--line);border-radius:13px;box-shadow:var(--shadow);padding:13px 18px;font-size:19px;line-height:1.32;font-weight:500;}
+  .s5-card b{font-weight:700;}
+  .s5-card.rust{background:var(--rust);color:#fdf6e7;}
+  .s5-card.rust b{color:#fff;}
+
+  /* slide 6 */
+  .paths{display:flex;flex-direction:column;gap:15px;margin-bottom:20px;}
+  .prow{display:flex;align-items:stretch;gap:0;}
+  .tlabel{flex:none;border:var(--line);border-radius:10px;box-shadow:4px 4px 0 var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;text-align:center;width:104px;}
+  .tlabel.t1{background:#7cbf4f;}
+  .tlabel.t2{background:var(--mustard);}
+  .tlabel.t3{background:var(--salmon);}
+  .tlabel.t4{background:var(--ink);color:#fdf6e7;}
+  .pflow{display:flex;align-items:stretch;gap:0;flex:1;}
+  .pbox{flex:1;background:var(--paper);border:var(--line);border-radius:12px;box-shadow:4px 4px 0 rgba(58,35,38,.85);padding:11px 14px;font-size:18.5px;line-height:1.28;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:500;min-height:66px;}
+  .pbox.green{background:var(--green-deep);color:#fdf6e7;font-weight:600;}
+  .pbox.rust{background:var(--rust);color:#fdf6e7;font-weight:600;}
+  .pflow .arrow{padding:0 8px;font-size:21px;}
+  .prow .tlabel{margin-right:18px;}
+  .tracking{background:var(--mustard);border:var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px 26px;}
+  .tracking h2{font-family:"Baloo 2",cursive;font-weight:800;font-size:28px;margin:0 0 6px;}
+  .tracking p{margin:0 0 6px;font-size:19.5px;line-height:1.4;font-weight:500;}
+  .tracking p:last-child{margin-bottom:0;}
+  .stage-line{font-weight:700;font-size:20px;}
+
+  /* slide 7 */
+  .s7-inputs{display:flex;gap:18px;margin-bottom:16px;}
+  .inp{flex:1;background:var(--paper);border:var(--line);border-radius:13px;box-shadow:var(--shadow);padding:12px 18px;font-size:18.5px;line-height:1.3;font-weight:500;}
+  .inp b{display:block;font-weight:700;font-size:19px;margin-bottom:2px;}
+  .inp.dark{background:var(--green-deep);color:#fdf6e7;}
+  .s7-flow{display:flex;gap:0;margin-bottom:18px;}
+  .fbox{flex:1;background:var(--mustard);border:var(--line);border-radius:13px;box-shadow:var(--shadow);padding:12px 15px;font-size:18px;line-height:1.3;min-height:112px;font-weight:500;}
+  .fbox b{font-weight:700;}
+  .fbox.green{background:var(--green-deep);color:#fdf6e7;}
+  .s7-flow .arrow{padding:0 7px;font-size:20px;}
+  .s7-bottom{display:flex;gap:22px;flex:1;min-height:0;}
+  .conf{width:830px;flex:none;padding:18px 24px;}
+  .conf h2{font-family:"Baloo 2",cursive;font-weight:800;font-size:27px;margin:0 0 10px;}
+  .scale{display:flex;align-items:center;gap:0;margin:2px 0 14px;}
+  .scale .seg{height:22px;border-radius:6px;flex:1;}
+  .scale .s-l{background:#f3c2b8;}
+  .scale .s-m{background:var(--mustard);}
+  .scale .s-h{background:#8ac46a;}
+  .scale .pin{width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:18px solid var(--ink);margin:0 4px;transform:translateY(11px);}
+  .scale .seg.mid{flex:1.4;}
+  .conf p{margin:0 0 9px;font-size:19px;line-height:1.4;font-weight:500;}
+  .conf p:last-child{margin-bottom:0;}
+  .example{flex:1;background:var(--mustard);border:var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px 24px;}
+  .example h2{font-family:"Baloo 2",cursive;font-weight:800;font-size:27px;margin:0 0 8px;}
+  .example p{margin:0 0 8px;font-size:19.5px;line-height:1.4;font-weight:500;}
+  .example .big{font-size:21px;font-weight:700;}
+  .example .it{font-style:italic;}
+  .bankbar{margin-top:16px;background:var(--green-deep);color:#fdf6e7;border:var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px 22px;font-size:18.5px;line-height:1.34;font-weight:500;}
+  .bankbar b{font-weight:700;color:#fff;}
+
+  /* slide 8 */
+  .people{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px;}
+  .pchip{border:var(--line);border-radius:9px;padding:7px 17px 6px;font-weight:600;font-size:20px;box-shadow:4px 4px 0 var(--ink);background:var(--paper);}
+  .pchip.dark{background:var(--ink);color:#fdf6e7;}
+  .pchip.y{background:var(--mustard);}
+  .pchip.g{background:var(--green-deep);color:#fdf6e7;}
+  .caseflow{display:grid;grid-template-columns:repeat(5,1fr);gap:16px 24px;margin-bottom:18px;}
+  .cbox{position:relative;background:var(--paper);border:var(--line);border-radius:13px;box-shadow:var(--shadow);padding:11px 16px;font-size:18.5px;line-height:1.3;font-weight:500;min-height:108px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;}
+  .cbox b{font-weight:700;}
+  .cbox.y{background:var(--mustard);}
+  .cbox.g{background:var(--green-deep);color:#fdf6e7;}
+  .cbox .num{position:absolute;top:9px;right:13px;font-family:"Baloo 2",cursive;font-weight:800;font-size:20px;opacity:.55;}
+  .caseflow .cbox:nth-child(5)::after{content:"↓";position:absolute;right:50%;bottom:-30px;font-size:22px;font-weight:700;color:var(--ink);}
+  .caseflow .cbox:not(:nth-child(5n))::after{content:"→";position:absolute;right:-22px;top:50%;transform:translateY(-55%);font-size:20px;font-weight:700;}
+  .whatifs{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin-top:4px;}
+  .wif{border:var(--line);border-radius:12px;box-shadow:var(--shadow);padding:12px 20px;font-size:20px;line-height:1.3;font-weight:500;}
+  .wif.rust{background:var(--rust);color:#fdf6e7;}
+  .wif.mustard{background:var(--mustard);}
+  .wif.salmon{background:var(--salmon);}
+  .wif b{font-weight:700;}
+  .s8-note{margin-top:14px;font-size:15.5px;font-weight:600;letter-spacing:.02em;opacity:.85;}
+
+  /* slide 9 */
+  .s9-cols{display:flex;gap:26px;flex:1;min-height:0;}
+  .s9-left{width:760px;flex:none;padding:22px 26px;}
+  .s9-left h2{font-family:"Baloo 2",cursive;font-weight:800;font-size:30px;margin:0 0 14px;}
+  .midrow{display:flex;align-items:center;gap:14px;margin-bottom:11px;font-size:19.5px;line-height:1.3;font-weight:500;}
+  .yn{flex:none;width:86px;text-align:center;border:2px solid var(--ink);border-radius:7px;padding:4px 0;font-weight:700;font-size:17.5px;}
+  .yn.y{background:#8ac46a;}
+  .yn.m{background:var(--mustard);}
+  .yn.p{background:var(--paper);}
+  .yn.n{background:var(--salmon);}
+  .s9-left .works{margin-top:14px;background:var(--mustard);border:2px solid var(--ink);border-radius:13px;padding:14px 18px;font-size:18.5px;line-height:1.4;font-weight:500;}
+  .s9-right{flex:1;display:flex;flex-direction:column;gap:14px;}
+  .s9-top{display:flex;gap:20px;}
+  .s9-top .card{flex:1;padding:18px 22px;}
+  .s9-top h3{font-family:"Baloo 2",cursive;font-weight:800;font-size:27px;margin:0 0 8px;line-height:1.05;}
+  .s9-top p{margin:0;font-size:18.5px;line-height:1.38;font-weight:500;}
+  .s9-why{background:var(--green-deep);color:#fdf6e7;border:var(--line);border-radius:14px;box-shadow:var(--shadow);padding:15px 22px;font-size:19px;line-height:1.38;font-weight:500;}
+  .s9-why b{font-weight:700;color:#fff;}
+  .s9-card{background:var(--paper);border:var(--line);border-radius:14px;box-shadow:var(--shadow);padding:15px 22px;font-size:19px;line-height:1.38;font-weight:500;}
+  .s9-card b{font-weight:700;}
+  .s9-test{background:var(--mustard);margin-top:auto;}
+
+  /* slide 10 */
+  .s10-cols{display:flex;gap:26px;flex:1;min-height:0;}
+  .s10-flow{width:560px;flex:none;display:flex;flex-direction:column;align-items:stretch;gap:0;}
+  .f10{background:var(--paper);border:var(--line);border-radius:12px;box-shadow:var(--shadow);padding:11px 17px;font-size:18.5px;line-height:1.3;font-weight:500;text-align:center;}
+  .f10 b{font-weight:700;}
+  .f10.dark{background:var(--green-deep);color:#fdf6e7;text-align:left;}
+  .f10.mustard{background:var(--mustard);font-weight:600;}
+  .f10.rust{background:var(--rust);color:#fdf6e7;text-align:left;}
+  .f10.green{background:var(--green-deep);color:#fdf6e7;text-align:left;}
+  .s10-flow .s3-down{font-size:21px;margin:2px 0;line-height:.8;}
+  .s10-right{flex:1;padding:18px 24px;display:flex;flex-direction:column;min-height:0;}
+  table.build{width:100%;border-collapse:collapse;font-size:18px;line-height:1.32;}
+  table.build th{text-align:left;background:#efe3cf;font-weight:700;padding:8px 11px;border:1.5px solid #b9a893;font-size:17.5px;}
+  table.build td{padding:9px 11px;border:1.5px solid #cdbda8;vertical-align:top;}
+  table.build td:first-child{font-weight:700;width:104px;}
+  .build-note{margin:10px 0 0;font-size:18px;line-height:1.4;font-weight:500;}
+  .evidence{margin-top:10px;background:#eaf1e3;border:2px solid var(--green-deep);border-radius:11px;padding:10px 14px;font-size:17.5px;line-height:1.36;font-weight:500;}
+  .evidence b{font-weight:700;color:var(--green-deep);}
+  .stackline{margin-top:9px;font-size:16px;line-height:1.38;opacity:.9;font-weight:500;}
+
+  /* slide 11 */
+  .growth{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-bottom:20px;}
+  .grow{background:var(--paper);border:var(--line);border-radius:15px;box-shadow:var(--shadow);padding:17px 20px;min-height:180px;}
+  .grow h3{font-family:"Baloo 2",cursive;font-weight:800;font-size:26px;margin:0 0 7px;line-height:1.05;}
+  .grow p{margin:0 0 4px;font-size:18.5px;line-height:1.35;font-weight:500;}
+  .grow .gate{margin-top:7px;font-size:17.5px;font-weight:600;color:var(--green-deep);}
+  .s11-cols{display:flex;gap:24px;margin-bottom:16px;}
+  .pay{flex:1.05;background:var(--mustard);border:var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px 24px;}
+  .last{flex:1;background:var(--salmon);border:var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px 24px;}
+  .pay h3,.last h3{font-family:"Baloo 2",cursive;font-weight:800;font-size:27px;margin:0 0 7px;}
+  .pay p,.last p{margin:0 0 5px;font-size:19px;line-height:1.36;font-weight:500;}
+  .sustain{background:var(--green-deep);color:#fdf6e7;border:var(--line);border-radius:13px;box-shadow:var(--shadow);padding:13px 24px;font-size:21px;line-height:1.3;font-weight:600;}
+  .s11-note{margin-top:12px;font-size:16px;line-height:1.36;font-weight:600;opacity:.85;}
+
+  /* slide 12 */
+  .demoflow{display:flex;gap:0;margin-bottom:18px;}
+  .dbox{flex:1;background:var(--paper);border:var(--line);border-radius:12px;box-shadow:var(--shadow);padding:11px 13px;font-size:18px;line-height:1.28;font-weight:500;display:flex;align-items:center;min-height:80px;}
+  .dbox.g{background:var(--green-deep);color:#fdf6e7;font-weight:600;}
+  .demoflow .arrow{padding:0 7px;font-size:19px;}
+  .real-sim{display:flex;gap:22px;margin-bottom:16px;}
+  .real{flex:1.05;padding:14px 22px;}
+  .sim{flex:1;background:var(--paper);border:2.5px dashed var(--ink);border-radius:15px;padding:14px 22px;background:rgba(253,246,231,.65);}
+  .real h3,.sim h3{font-family:"Baloo 2",cursive;font-weight:800;font-size:25px;margin:0 0 4px;}
+  .real p,.sim p{margin:0;font-size:18.5px;line-height:1.36;font-weight:500;}
+  .revline{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+  .rbox2{background:var(--paper);border:var(--line);border-radius:11px;box-shadow:4px 4px 0 var(--ink);padding:10px 22px;font-size:19px;font-weight:600;display:flex;align-items:center;gap:9px;}
+  .rbox2.dark{background:var(--green-deep);color:#fdf6e7;}
+  .revline .mid{font-size:16px;font-weight:700;line-height:1.1;text-align:center;color:var(--ink);}
+  .revline .ar{font-size:24px;font-weight:700;}
+  .revline .grow1{flex:1;}
+  .revnow{margin:0 0 14px;font-size:19.5px;line-height:1.4;font-weight:500;}
+  .why{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px;}
+  .wchip{background:var(--mustard);border:var(--line);border-radius:9px;padding:7px 17px 6px;font-weight:600;font-size:19px;box-shadow:4px 4px 0 var(--ink);}
+  .teamline{font-size:21px;font-weight:600;margin:2px 0 12px;}
+  .s12-foot{position:relative;z-index:2;display:flex;justify-content:space-between;gap:20px;font-size:15.5px;font-weight:600;}
+  .s12-foot b{font-weight:700;}
+
+/* ---------- layout pass: keep content clear of hills, fill the frame ---------- */
+.slide{padding:54px 80px 150px;}
+.hills{height:140px;}
+.s2-right{height:auto;align-self:stretch;}
+.slide[data-n="1"] .stage{justify-content:space-between;}
+.s1-title{font-size:104px;}
+.s1-sub{font-size:25px;}
+.s1-art{width:600px;height:332px;}
+.chain8 .step{min-height:98px;font-size:21px;padding:14px 20px;}
+.label-green{font-size:20px;margin-bottom:14px;}
+.who{font-size:21px;margin-top:22px;}
+.s1-foot{font-size:15.5px;margin-top:0;}
+
+.s2-right{justify-content:space-between;height:778px;margin-top:4px;}
+.s2-hyp{margin-top:0;padding:22px 24px;}
+.s2-hyp p{font-size:21px;}
+.s2-item{font-size:21px;padding:17px 22px;}
+.s2-grid{align-items:flex-start;}
+
+.s3-left{align-self:flex-start;padding:22px 24px;}
+table.src{font-size:20px;}
+table.src th{font-size:18.5px;padding:10px 12px;}
+table.src td{padding:15px 12px;}
+.s3-sourcebar{margin-top:16px;background:#eaf1e3;border:2px solid var(--green-deep);border-radius:12px;padding:12px 16px;font-size:17.5px;line-height:1.4;font-weight:500;}
+.rbox{font-size:19.5px;padding:14px 20px;}
+.operator{font-size:20.5px;}
+.s3-note{font-size:16px;}
+
+.s4-cols{align-items:center;}
+.s4-left{align-self:center;padding:26px 24px;}
+.s4-left ul{font-size:21px;}
+.s4-left li{margin-bottom:11px;}
+.s4-left .any{font-size:20.5px;}
+.tier{flex:none;min-height:140px;padding:16px 22px;}
+.tier h3{font-size:30px;}
+.tier p{font-size:20.5px;}
+.s4-right .card{padding:22px 24px;}
+.s4-right p{font-size:20px;}
+.s4-right h3{font-size:29px;}
+
+.s5-cols{align-items:center;}
+.s5-left{align-self:center;padding:24px 26px;}
+.s5-left h2{font-size:31px;}
+.mismatch{font-size:21px;margin-bottom:13px;gap:16px;}
+.mlabel{width:215px;font-size:19.5px;}
+.fixbar{font-size:20.5px;padding:16px 20px;margin-top:10px;}
+.s5-card{font-size:20px;padding:15px 18px;}
+.phone{width:200px;height:390px;}
+
+.slide[data-n="6"] .paths{flex:1;gap:18px;}
+.slide[data-n="6"] .prow{flex:1;min-height:0;}
+.slide[data-n="6"] .pbox{min-height:0;font-size:19.5px;padding:12px 16px;}
+.tlabel{font-size:21px;}
+.tracking{padding:20px 26px;}
+.tracking h2{font-size:29px;margin-bottom:8px;}
+.tracking p{font-size:20.5px;}
+.stage-line{font-size:21px;}
+
+.s7-inputs{margin-bottom:18px;}
+.inp{font-size:19.5px;padding:14px 18px;}
+.inp b{font-size:20px;}
+.s7-flow{margin-bottom:20px;}
+.fbox{font-size:19px;min-height:118px;padding:14px 16px;}
+.s7-bottom{flex:none;}
+.conf{padding:20px 26px;}
+.conf h2{font-size:28px;}
+.conf p{font-size:20px;}
+.scoregrid{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px;}
+.scoregrid span{background:#f8eed9;border:1.5px solid #c9b79d;border-radius:7px;padding:5px 11px;font-size:16px;font-weight:600;}
+.scoregrid span.tot{background:var(--ink);color:#fdf6e7;border-color:var(--ink);}
+.example{padding:20px 26px;}
+.example h2{font-size:28px;}
+.example p{font-size:20.5px;}
+.example .big{font-size:22px;}
+.bankbar{font-size:19px;padding:13px 22px;margin-top:18px;}
+
+.people{gap:10px;margin-bottom:16px;}
+.pchip{font-size:18.5px;padding:6px 13px 5px;}
+.caseflow{gap:22px 24px;margin-bottom:22px;}
+.cbox{min-height:142px;font-size:19.5px;padding:13px 17px;}
+.caseflow .cbox:nth-child(5)::after{bottom:-21px;font-size:20px;line-height:1;}
+.caseflow .cbox:nth-child(7)::after,
+.caseflow .cbox:nth-child(8)::after,
+.caseflow .cbox:nth-child(9)::after,
+.caseflow .cbox:nth-child(10)::after{content:"←";position:absolute;left:-20px;right:auto;top:50%;transform:translateY(-55%);font-size:20px;font-weight:700;}
+.caseflow .cbox:nth-child(6)::after{content:none;}
+.whatifs{gap:16px 22px;}
+.wif{font-size:21px;padding:14px 20px;}
+.stopbar{margin-top:16px;background:var(--green-deep);color:#fdf6e7;border:var(--line);border-radius:13px;box-shadow:var(--shadow);padding:13px 22px;font-size:20px;line-height:1.36;font-weight:500;}
+.s8-note{margin-top:16px;font-size:16px;}
+
+.s9-left{padding:24px 28px;}
+.s9-left h2{font-size:31px;margin-bottom:16px;}
+.midrow{font-size:21px;margin-bottom:13px;gap:16px;}
+.yn{width:88px;font-size:18px;}
+.s9-left .works{font-size:19.5px;padding:15px 20px;margin-top:14px;}
+.opbox{margin-top:12px;background:var(--paper2);border:2px solid var(--ink);border-radius:13px;padding:14px 20px;font-size:19.5px;line-height:1.4;font-weight:500;}
+.s9-right{justify-content:space-between;}
+.s9-test{margin-top:0;}
+.s9-left{display:flex;flex-direction:column;}
+.humanbox{margin-top:auto;background:var(--paper2);border:2px dashed rgba(58,35,38,.55);border-radius:12px;padding:12px 18px;font-size:18.5px;line-height:1.4;font-weight:500;}
+.s9-top .card{padding:20px 22px;}
+.s9-top p{font-size:19.5px;}
+.s9-why{font-size:19.5px;padding:16px 22px;}
+.s9-card{font-size:19.5px;padding:16px 22px;}
+
+.s10-cols{align-items:center;}
+.f10{font-size:19px;padding:13px 18px;}
+.s10-right{padding:20px 24px;}
+table.build{font-size:19px;}
+table.build th{font-size:18px;padding:9px 12px;}
+table.build td{padding:11px 12px;}
+table.build td:first-child{width:110px;}
+.build-note{font-size:19px;margin-top:12px;}
+.evidence{font-size:18.5px;margin-top:12px;padding:12px 16px;}
+.stackline{font-size:17px;margin-top:11px;}
+
+.grow{min-height:220px;padding:20px 22px;}
+.grow h3{font-size:28px;}
+.grow p{font-size:19.5px;}
+.grow .gate{font-size:18.5px;}
+.pay,.last{padding:20px 26px;}
+.pay p,.last p{font-size:20px;}
+.pay h3,.last h3{font-size:28px;}
+.sustain{font-size:21.5px;padding:14px 24px;}
+.prod{margin-top:14px;background:var(--paper);border:var(--line);border-radius:13px;box-shadow:var(--shadow);padding:13px 22px;font-size:18.5px;line-height:1.4;font-weight:500;}
+.s11-note{margin-top:12px;font-size:16.5px;}
+
+.slide[data-n="12"] .stage{justify-content:space-between;}
+.slide[data-n="12"] h1{margin-bottom:0;}
+.demoflow{margin-bottom:0;}
+.dbox{min-height:92px;font-size:19px;padding:13px 14px;}
+.real-sim{margin-bottom:0;}
+.real,.sim{padding:17px 22px;}
+.real p,.sim p{font-size:19.5px;}
+.real h3,.sim h3{font-size:27px;}
+.revline{margin-bottom:0;gap:12px;}
+.rbox2{font-size:20px;padding:12px 24px;}
+.conn{font-size:16.5px;font-weight:700;white-space:nowrap;}
+.revnow{margin:0;font-size:20.5px;}
+.why{margin-bottom:0;gap:12px;}
+.wchip{font-size:20px;padding:8px 18px 7px;}
+.teamline{margin:0;font-size:22px;}
+.s12-foot{font-size:16px;}
+</style>
+</head>
+<body>
+
+<!-- ===================== SLIDE 1 ===================== -->
+<section class="slide" data-n="1">
+  <div class="stage">
+    <div class="s1-top">
+      <div class="s1-copy">
+        <div class="kicker">Tech4Bharat 2026 · Theme 1 · PS 1.2 · Agentic AI</div>
+        <div class="s1-title">Khata Saathi</div>
+        <p class="s1-sub">An operator photographs a land record. Khata Saathi reads it twice, tells a family whether their land problem is a <b>routine filing or a real dispute</b>, carries routine cases to a clean record, and gives a lender a <b>careful value range with a stated confidence</b>.</p>
+        <div class="pills">
+          <span class="pill dark">Team Git Pull and Prey</span>
+          <span class="pill mustard">Srishti · Saanvie Yadav · Aditee Swaroop</span>
+        </div>
+      </div>
+      <div class="s1-art">
+        <svg viewBox="0 0 610 340" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="250" cy="52" rx="155" ry="36" fill="#edf5fa"/>
+          <ellipse cx="310" cy="36" rx="92" ry="27" fill="#edf5fa"/>
+          <circle cx="543" cy="79" r="55" fill="#f3b94c"/>
+          <!-- tree -->
+          <rect x="520" y="196" width="13" height="86" fill="#7d5232"/>
+          <circle cx="512" cy="176" r="32" fill="#3f7a37"/>
+          <circle cx="545" cy="158" r="38" fill="#4c8c42"/>
+          <circle cx="565" cy="188" r="27" fill="#3f7a37"/>
+          <!-- house -->
+          <polygon points="405,140 497,140 527,187 375,187" fill="#c24a2e"/>
+          <rect x="394" y="187" width="112" height="94" fill="#f2d199"/>
+          <rect x="447" y="222" width="33" height="59" fill="#7d5232"/>
+          <path d="M472 141 q14 -22 28 0" fill="none" stroke="#3a2326" stroke-width="4"/>
+          <!-- khata sheet -->
+          <g transform="rotate(-7 280 205)">
+            <rect x="165" y="95" width="224" height="250" rx="10" fill="#3a2326"/>
+            <rect x="161" y="91" width="224" height="250" rx="10" fill="#fdf6e7" stroke="#3a2326" stroke-width="4"/>
+            <rect x="161" y="91" width="224" height="45" rx="9" fill="#f3b94c" stroke="#3a2326" stroke-width="4"/>
+            <rect x="196" y="160" width="130" height="11" rx="5" fill="#3a2326"/>
+            <rect x="196" y="190" width="150" height="8" rx="4" fill="#c9b79d"/>
+            <rect x="196" y="211" width="128" height="8" rx="4" fill="#c9b79d"/>
+            <rect x="196" y="232" width="142" height="8" rx="4" fill="#c9b79d"/>
+            <circle cx="335" cy="297" r="25" fill="none" stroke="#c24a2e" stroke-width="7"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="s1-problem">
+      <p class="label-green">The problem</p>
+      <div class="chain8">
+        <div class="step"><b>1</b>&nbsp;Owner dies</div>
+        <div class="step"><b>2</b>&nbsp;Record not updated (mutation)</div>
+        <div class="step"><b>3</b>&nbsp;Land never formally split</div>
+        <div class="step"><b>4</b>&nbsp;Papers disagree: names, area</div>
+        <div class="step salmon"><b>5</b>&nbsp;Ownership can’t be proven</div>
+        <div class="step salmon"><b>6</b>&nbsp;No trusted land value</div>
+        <div class="step salmon"><b>7</b>&nbsp;Bank won’t lend against it</div>
+        <div class="step rust"><b>8</b>&nbsp;Moneylender, or years of dispute</div>
+      </div>
+      <p class="who"><b>Who lives with this:</b> farming families whose land was passed down without a formal split, often with a record still showing a parent who died years ago.</p>
+    </div>
+    <div class="s1-foot">
+      <span>Working prototype · 426 automated tests · 24 made-up photos</span>
+      <span>github.com/aditee-eng/khata-saathi</span>
+      <span>walkthrough-omega-one.vercel.app</span>
+    </div>
+  </div>
+  <div class="hills"><svg viewBox="0 0 1920 200" preserveAspectRatio="none"><path fill="#7cbf4f" d="M0 92 C 300 28 610 118 940 78 S 1540 26 1920 78 L1920 200 L0 200 Z"/><path fill="#3f7a37" d="M0 138 C 380 88 700 168 1120 128 S 1690 98 1920 128 L1920 200 L0 200 Z"/></svg></div>
+</section>
+
+<!-- ===================== SLIDE 2 ===================== -->
+<section class="slide" data-n="2">
+  <div class="stage">
+    <div class="kicker">Why it persists · our hypothesis</div>
+    <h1>Everyone holds one piece. Nobody holds the chain.</h1>
+    <div class="s2-grid">
+      <div class="s2-map">
+        <svg class="lines" viewBox="0 0 940 640" xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke="#3a2326" stroke-width="3" stroke-dasharray="9 9" opacity=".85">
+            <path d="M250 140 C 330 190 400 230 450 300"/>
+            <path d="M500 120 C 500 170 500 220 500 295"/>
+            <path d="M705 140 C 640 195 590 235 555 300"/>
+            <path d="M400 400 C 310 450 210 480 160 520"/>
+            <path d="M600 400 C 680 450 760 480 815 510"/>
+          </g>
+        </svg>
+        <div class="actor" style="left:0;top:28px;width:300px;"><b>Lekhpal</b> (village revenue official): the record</div>
+        <div class="actor" style="left:335px;top:10px;width:300px;"><b>Survey office:</b> the map</div>
+        <div class="actor" style="left:635px;top:28px;width:300px;"><b>Document writer:</b> the forms</div>
+        <div class="family"><b>The family</b><span>stuck in the middle</span></div>
+        <div class="actor" style="left:0;top:515px;width:300px;"><b>Lawyer:</b> the law</div>
+        <div class="actor" style="left:600px;top:505px;width:330px;"><b>Bank:</b> prefers crops or gold</div>
+      </div>
+      <div class="s2-right">
+        <div class="s2-item"><span class="cap">Late surprises:</span> a fix is needed only when a bank refuses; mistakes are found only after rejection</div>
+        <div class="s2-item"><span class="cap">Paid confusion:</span> middlemen earn per trip</div>
+        <div class="s2-item"><span class="cap">Scattered heirs:</span> family who moved away must travel back to sign</div>
+        <div class="s2-item"><span class="cap">Few land sales</span> to compare prices</div>
+        <div class="s2-hyp">
+          <h3>Our hypothesis</h3>
+          <p>Most land in a dead owner’s name isn’t disputed. It’s routine paperwork nobody explained. <b>Routine share: [TO VALIDATE]</b> — no field test yet; where the app refuses to file is where we would find out.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hills"><svg viewBox="0 0 1920 200" preserveAspectRatio="none"><path fill="#7cbf4f" d="M0 92 C 300 28 610 118 940 78 S 1540 26 1920 78 L1920 200 L0 200 Z"/><path fill="#3f7a37" d="M0 138 C 380 88 700 168 1120 128 S 1690 98 1920 128 L1920 200 L0 200 Z"/></svg></div>
+</section>
+
+<!-- ===================== SLIDE 3 ===================== -->
+<section class="slide" data-n="3">
+  <div class="stage">
+    <div class="kicker">The solution · step 1: read</div>
+    <h1>Five steps, run by a trusted local operator</h1>
+    <div class="pipe">
+      <div class="pstep active"><span class="ic">◎</span> 1 Read</div><div class="arrow">→</div>
+      <div class="pstep"><span class="ic">✳</span> 2 Triage</div><div class="arrow">→</div>
+      <div class="pstep"><span class="ic">✓</span> 3 Prepare</div><div class="arrow">→</div>
+      <div class="pstep"><span class="ic">◷</span> 4 Track</div><div class="arrow">→</div>
+      <div class="pstep"><span class="ic">₹</span> 5 Value + hand off</div>
+    </div>
+    <div class="s3-cols">
+      <div class="s3-left card">
+        <h2>Where each paper comes from</h2>
+        <table class="src">
+          <thead><tr><th style="width:27%">Paper</th><th style="width:34%">From</th><th>What we pull out</th></tr></thead>
+          <tbody>
+            <tr><td>Khatauni (land record)</td><td>Family’s printed copy, photographed by the operator</td><td>Owner, father, plot no., area, shares</td></tr>
+            <tr><td>Death certificate</td><td>Local registrar</td><td>Name, date of death</td></tr>
+            <tr><td>Family register</td><td>Panchayat secretary</td><td>Family members</td></tr>
+            <tr><td>Heirs’ Aadhaar</td><td>The heirs</td><td>Names to match</td></tr>
+            <tr><td>Bank checklist</td><td>Bank branch</td><td>What it needs <span class="muted">[TO VALIDATE]</span></td></tr>
+            <tr><td>Circle rate (govt. minimum)</td><td>Registration dept.</td><td>Rate per hectare</td></tr>
+          </tbody>
+        </table>
+        <div class="s3-sourcebar"><b>No live Bhulekh or registrar feed:</b> the operator photographs the family’s copies. Every captured field keeps its source and both readers’ values; where they disagree, a person confirms.</div>
+      </div>
+      <div class="s3-right">
+        <div class="operator"><b>Operator:</b> Common Service Centre or self-help group member</div>
+        <div class="rlabel">How reading works</div>
+        <div class="rbox">Operator takes a photo</div>
+        <div class="s3-down">↓</div>
+        <div class="rbox mustard"><b>Two readers check it separately:</b> a vision model (Groq <span style="font-family:ui-monospace,Menlo,monospace;font-size:16px;">qwen/qwen3.8-27b</span>) and a text scanner (Tesseract 5 + OpenCV)</div>
+        <div class="s3-down">↓</div>
+        <div class="rbox">Field by field: where they disagree, the operator zooms in and confirms</div>
+        <div class="s3-down">↓</div>
+        <div class="rbox green">Explained aloud in simple Hindi, from the confirmed reading only; outdated parts flagged (the owner died in 2019)</div>
+        <div class="s3-note">Live check, 15 Dec 2026: all <b>24 of 24</b> made-up photos read by the vision model; the scanner alone missed 34 values; compared, <b>0 wrong values passed unchecked</b>.</div>
+      </div>
+    </div>
+  </div>
+  <div class="hills"><svg viewBox="0 0 1920 200" preserveAspectRatio="none"><path fill="#7cbf4f" d="M0 92 C 300 28 610 118 940 78 S 1540 26 1920 78 L1920 200 L0 200 Z"/><path fill="#3f7a37" d="M0 138 C 380 88 700 168 1120 128 S 1690 98 1920 128 L1920 200 L0 200 Z"/></svg></div>
+</section>
+
+<!-- ===================== SLIDE 4 ===================== -->
+<section class="slide" data-n="4">
+  <div class="stage">
+    <div class="kicker">Step 2: triage · and the law</div>
+    <h1>Fixed rules sort every case into one of four tiers</h1>
+    <div class="s4-cols">
+      <div class="s4-left">
+        <h2>Six yes / no checks</h2>
+        <ul>
+          <li>Is there a will?</li>
+          <li>Second marriage or adoption?</li>
+          <li>Informal sale or gift?</li>
+          <li>Anyone objecting?</li>
+          <li>Anyone farming a separate part, or a spoken split?</li>
+          <li>Fraud or land occupied against the family’s wishes?</li>
+        </ul>
+        <p class="any"><b>+ family tree.</b> Any “yes” lifts the tier; the most severe answer wins. Fixed rules, not AI.</p>
+      </div>
+      <div class="s4-mid">
+        <div class="tier t1"><h3>1 · Routine</h3><p>No objections → prepare the record update</p></div>
+        <div class="tier t2"><h3>2 · Agreement</h3><p>Another split wanted → family settlement, all heirs sign</p></div>
+        <div class="tier t3"><h3>3 · Disagreement</h3><p>Neutral summary → free mediation (Lok Adalat, legal aid). No filing.</p></div>
+        <div class="tier t4"><h3>4 · Real dispute</h3><p>Contested will, fraud, occupied land, or a family the rules don’t cover → stop, hand the file to a lawyer</p></div>
+      </div>
+      <div class="s4-right">
+        <div class="card">
+          <h3>Why rules can’t settle real fights</h3>
+          <p>A claimed will, an old spoken split, a disputed heir, an unwritten sale, years of occupation, family pressure: fights about facts, which only courts decide.</p>
+        </div>
+        <div class="card mustard">
+          <h3>Our response: a versioned rule file, not a ruling</h3>
+          <p>The shares come from <b>UP Revenue Code 2006, s.108</b> in an editable YAML rule book. Every share cites its clause: “default under the Code as it stands, not a ruling”. Not lawyer-checked yet — and the rule is under challenge in the Allahabad High Court. Every heir is told privately where to get free legal aid.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hills"><svg viewBox="0 0 1920 200" preserveAspectRatio="none"><path fill="#7cbf4f" d="M0 92 C 300 28 610 118 940 78 S 1540 26 1920 78 L1920 200 L0 200 Z"/><path fill="#3f7a37" d="M0 138 C 380 88 700 168 1120 128 S 1690 98 1920 128 L1920 200 L0 200 Z"/></svg></div>
+</section>
+
+<!-- ===================== SLIDE 5 ===================== -->
+<section class="slide" data-n="5">
+  <div class="stage">
+    <div class="kicker">Step 3: prepare</div>
+    <h1>Catch every mistake before the tehsil does</h1>
+    <div class="s5-cols">
+      <div class="s5-left card">
+        <h2>Six mismatches we check, and the fix</h2>
+        <div class="mismatch"><span class="mlabel">Name spelling</span><span class="mval"><span class="hi" lang="hi">रामपाल</span> vs <span class="bad">“Ram Pal Singh”</span> → same person, affidavit drafted</span></div>
+        <div class="mismatch"><span class="mlabel">Father’s name</span><span class="mval">Shiv Lal vs Shiv Ram → get the certificate corrected</span></div>
+        <div class="mismatch"><span class="mlabel">Missing heir</span><span class="mval">Register lists 5, form names 4 → add them or record why not</span></div>
+        <div class="mismatch"><span class="mlabel">Heir identity</span><span class="mval">Aadhaar name changed after marriage → marriage certificate or affidavit</span></div>
+        <div class="mismatch"><span class="mlabel">Plot details</span><span class="mval">Plot number (khasra) or area differ → correct before filing</span></div>
+        <div class="mismatch"><span class="mlabel">Dates</span><span class="mval">Date of death doesn’t match the family’s record → check and correct</span></div>
+        <div class="fixbar"><b>Fix before filing:</b> a same-person affidavit, a correction at the office that issued the paper, or get the missing paper — each drafted from a fixed template.</div>
+      </div>
+      <div class="s5-right">
+        <div class="phone">
+          <div class="screen">
+            <div class="bar"></div>
+            <div class="ln"></div><div class="ln"></div>
+            <div class="btn g"></div>
+            <div class="btn y"></div>
+            <div class="dot"></div>
+          </div>
+        </div>
+        <div class="s5-cards">
+          <div class="s5-card"><b>Each heir</b>, even those living far away, gets the draft on their own phone</div>
+          <div class="s5-card">Confirms identity with a <b>one-time code</b>; sees <b>only their own share</b> privately</div>
+          <div class="s5-card">Saved with time and a fingerprint of the exact draft version</div>
+          <div class="s5-card"><b>Form filled from fixed templates</b>, so the legal wording never changes</div>
+          <div class="s5-card rust"><b>Approval gate:</b> nothing is filed until the family says yes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hills"><svg viewBox="0 0 1920 200" preserveAspectRatio="none"><path fill="#7cbf4f" d="M0 92 C 300 28 610 118 940 78 S 1540 26 1920 78 L1920 200 L0 200 Z"/><path fill="#3f7a37" d="M0 138 C 380 88 700 168 1120 128 S 1690 98 1920 128 L1920 200 L0 200 Z"/></svg></div>
+</section>
+
+<!-- ===================== SLIDE 6 ===================== -->
+<section class="slide" data-n="6">
+  <div class="stage">
+    <div class="kicker">Step 4: what happens in each tier · and tracking</div>
+    <h1>Four paths, one case file</h1>
+    <div class="paths">
+      <div class="prow">
+        <div class="tlabel t1">Tier 1</div>
+        <div class="pflow">
+          <div class="pbox">Checklist</div><div class="arrow">→</div>
+          <div class="pbox">Paper check</div><div class="arrow">→</div>
+          <div class="pbox">Draft + approve</div><div class="arrow">→</div>
+          <div class="pbox">File (simulated)</div><div class="arrow">→</div>
+          <div class="pbox">Track + delay alert</div><div class="arrow">→</div>
+          <div class="pbox green">New record → bank</div>
+        </div>
+      </div>
+      <div class="prow">
+        <div class="tlabel t2">Tier 2</div>
+        <div class="pflow">
+          <div class="pbox">Options and costs (stamp duty, registration)</div><div class="arrow">→</div>
+          <div class="pbox">Settlement draft</div><div class="arrow">→</div>
+          <div class="pbox">All heirs consent</div><div class="arrow">→</div>
+          <div class="pbox">Registration</div><div class="arrow">→</div>
+          <div class="pbox green">Joins Tier 1</div>
+        </div>
+      </div>
+      <div class="prow">
+        <div class="tlabel t3">Tier 3</div>
+        <div class="pflow">
+          <div class="pbox">Neutral summary of facts</div><div class="arrow">→</div>
+          <div class="pbox">Free mediation</div><div class="arrow">→</div>
+          <div class="pbox green">Agreed → Tier 2</div><div class="arrow">→</div>
+          <div class="pbox rust">Not agreed → Tier 4</div>
+        </div>
+      </div>
+      <div class="prow">
+        <div class="tlabel t4">Tier 4</div>
+        <div class="pflow">
+          <div class="pbox">Organised file + timeline</div><div class="arrow">→</div>
+          <div class="pbox">Free legal aid if eligible</div><div class="arrow">→</div>
+          <div class="pbox">Follow court status</div><div class="arrow">→</div>
+          <div class="pbox rust">Stop</div>
+        </div>
+      </div>
+    </div>
+    <div class="tracking">
+      <h2>Tracking after filing</h2>
+      <p class="stage-line">Lekhpal report → Verification → Objection period → Order</p>
+      <p>The operator logs each stage and we explain it simply. Normal time per stage <b>[TO VALIDATE]</b>. Overdue → a follow-up letter is drafted; the family decides to send it. Every event is recorded. <b>Filing, stage updates and the tehsil are simulated adapters, labelled on screen.</b></p>
+    </div>
+  </div>
+  <div class="hills"><svg viewBox="0 0 1920 200" preserveAspectRatio="none"><path fill="#7cbf4f" d="M0 92 C 300 28 610 118 940 78 S 1540 26 1920 78 L1920 200 L0 200 Z"/><path fill="#3f7a37" d="M0 138 C 380 88 700 168 1120 128 S 1690 98 1920 128 L1920 200 L0 200 Z"/></svg></div>
+</section>
+
+<!-- ===================== SLIDE 7 ===================== -->
+<section class="slide" data-n="7">
+  <div class="stage">
+    <div class="kicker">Step 5: land value + confidence score</div>
+    <h1>A careful range — or base only when the data is thin</h1>
+    <div class="s7-inputs">
+      <div class="inp"><b>Circle rate</b> govt. minimum, often off-market</div>
+      <div class="inp"><b>Nearby sales</b> last 3 years, adjusted for water &amp; road</div>
+      <div class="inp"><b>Plot details</b> area, irrigated, road access</div>
+      <div class="inp dark"><b>Title status</b> from our own steps</div>
+    </div>
+    <div class="s7-flow">
+      <div class="fbox"><b>1 Base</b><br>= circle rate × area</div><div class="arrow">→</div>
+      <div class="fbox"><b>2 Sales</b><br>price per ha, adjusted for water &amp; road</div><div class="arrow">→</div>
+      <div class="fbox"><b>3 Weight</b><br>more sales, more weight: n ÷ (n + 5)</div><div class="arrow">→</div>
+      <div class="fbox"><b>4 Range</b><br>low = lower of base or bottom quarter; high moves toward top quarter</div><div class="arrow">→</div>
+      <div class="fbox"><b>5 Title check</b><br>mutation incomplete = “not pledgeable yet”</div><div class="arrow">→</div>
+      <div class="fbox green"><b>6 Safe loan</b><br>= low end × bank’s lending share (0.6) <span style="font-size:14px">[TO VALIDATE]</span></div>
+    </div>
+    <div class="s7-bottom">
+      <div class="conf card">
+        <h2>Confidence score: Low · Medium · High (printed with reasons)</h2>
+        <div class="scale">
+          <div class="seg s-l"></div><div class="seg s-m mid"></div><div class="seg s-h"></div>
+        </div>
+        <p>Points come from five things, up to 2 points each:</p>
+        <div class="scoregrid">
+          <span>Number of sales <b>0–2</b></span>
+          <span>Recency <b>0–2</b></span>
+          <span>Price spread <b>0–2</b></span>
+          <span>Similarity <b>0–2</b></span>
+          <span>Papers agree <b>0–2</b></span>
+          <span class="tot">0–10 total</span>
+        </div>
+        <p><b>Under 3 sales → base only, confidence Low</b> (“not enough sales data”). Never “High” on two sales. Every reason is printed on the page.</p>
+      </div>
+      <div class="example">
+        <h2>Example output</h2>
+        <p>Ram Pal’s 0.8 ha, irrigated, 2 nearby sales</p>
+        <p class="big">₹8,00,000 · Confidence Low</p>
+        <p>Circle rate ₹10,00,000/ha × 0.8 ha = ₹8,00,000. The 2 nearby sales (2025, 2026) are fewer than 3 → base only, no range yet.</p>
+        <p class="it">Helps the bank’s valuer; not a certificate.</p>
+      </div>
+    </div>
+    <div class="bankbar"><b>Bank hand-off:</b> branch checklist pass/fail <b>[TO VALIDATE]</b> + one PDF: record summary, papers, timeline, value range. The bank’s own valuer and lawyer decide.</div>
+  </div>
+  <div class="hills"><svg viewBox="0 0 1920 200" preserveAspectRatio="none"><path fill="#7cbf4f" d="M0 92 C 300 28 610 118 940 78 S 1540 26 1920 78 L1920 200 L0 200 Z"/><path fill="#3f7a37" d="M0 138 C 380 88 700 168 1120 128 S 1690 98 1920 128 L1920 200 L0 200 Z"/></svg></div>
+</section>
+
+<!-- ===================== SLIDE 8 ===================== -->
+<section class="slide" data-n="8">
+  <div class="stage">
+    <div class="kicker">Illustrative case · click-through · made-up data</div>
+    <h1>Ram Pal’s 0.8 hectares, from refusal to dossier</h1>
+    <div class="people">
+      <span class="pchip dark">Ram Pal · died 2019 · no will</span>
+      <span class="pchip y">Shanti Devi · widow</span>
+      <span class="pchip y">Mahesh · refused loan 2026</span>
+      <span class="pchip y">Suresh · in Surat</span>
+      <span class="pchip y">Pooja · unmarried</span>
+      <span class="pchip y">Sunita · married</span>
+      <span class="pchip g">Anita · operator</span>
+    </div>
+    <div class="caseflow">
+      <div class="cbox"><span class="num">1</span>Photo; readers disagree on area; Anita confirms 0.3500</div>
+      <div class="cbox"><span class="num">2</span>Read aloud in Hindi; dead owner flagged</div>
+      <div class="cbox"><span class="num">3</span>All six “no” → Tier 1</div>
+      <div class="cbox"><span class="num">4</span>Default shares, s.108 cited</div>
+      <div class="cbox y"><span class="num">5</span>Name mismatch → affidavit; family register missing</div>
+      <div class="cbox g"><span class="num">10</span>2 sales → base only ₹8,00,000, confidence Low; file to bank</div>
+      <div class="cbox"><span class="num">9</span>New record read and checked; wrong draft refused</div>
+      <div class="cbox"><span class="num">8</span>Tracked; one stage 7 days late, alert drafted</div>
+      <div class="cbox"><span class="num">7</span>Mahesh approves; filed (simulated)</div>
+      <div class="cbox"><span class="num">6</span>Suresh agrees from Surat; Sunita told privately</div>
+    </div>
+    <div class="whatifs">
+      <div class="wif rust"><b>What if Sunita objects</b> → Tier 3, nothing filed; neutral summary for mediation</div>
+      <div class="wif mustard"><b>Spoken split from 2010 claimed</b> → Tier 2, settlement path</div>
+      <div class="wif rust"><b>A will appears</b> → Tier 4, lawyer, free legal aid</div>
+      <div class="wif salmon"><b>Area differs from the map</b> → Tier 1, survey note; the update continues</div>
+    </div>
+    <div class="stopbar"><b>Knowing where to stop is the feature.</b> Nothing is filed until every heir answers; an objection stops the file, and a later “agree” cannot erase it.</div>
+    <div class="s8-note">All names, numbers and records on this slide are invented for the demo. No family, tehsil, bank or lawyer has used the app yet.</div>
+  </div>
+  <div class="hills"><svg viewBox="0 0 1920 200" preserveAspectRatio="none"><path fill="#7cbf4f" d="M0 92 C 300 28 610 118 940 78 S 1540 26 1920 78 L1920 200 L0 200 Z"/><path fill="#3f7a37" d="M0 138 C 380 88 700 168 1120 128 S 1690 98 1920 128 L1920 200 L0 200 Z"/></svg></div>
+</section>
+
+<!-- ===================== SLIDE 9 ===================== -->
+<section class="slide" data-n="9">
+  <div class="stage">
+    <div class="kicker">The middleman · where the AI is</div>
+    <h1>Replace the hidden fee, not the human</h1>
+    <div class="s9-cols">
+      <div class="s9-left card">
+        <h2>What a middleman does, and what this replaces</h2>
+        <div class="midrow"><span class="yn y">Yes</span><span>Knows the process and office order</span></div>
+        <div class="midrow"><span class="yn m">Mostly</span><span>Prepares papers correctly</span></div>
+        <div class="midrow"><span class="yn y">Yes</span><span>Reads and explains the record</span></div>
+        <div class="midrow"><span class="yn m">Partly</span><span>Follow-up: tracking yes; walking to offices no</span></div>
+        <div class="midrow"><span class="yn n">No</span><span>Clerk contacts: transparency makes them matter less</span></div>
+        <div class="midrow"><span class="yn n">No</span><span>Bribes</span></div>
+        <div class="works"><b>Why it works:</b> no information gap · fewer rejections · status visible · paper trail.</div>
+        <div class="opbox"><b>Honest operator:</b> a CSC operator, SHG member or volunteer charges a small fixed fee; document writers can join.</div>
+        <div class="humanbox"><b>What stays human:</b> confirming a disagreement, approving the draft, deciding to file, and every real dispute.</div>
+      </div>
+      <div class="s9-right">
+        <div class="s9-top">
+          <div class="card mustard">
+            <h3>AI does</h3>
+            <p>Reads the Hindi photo (vision model) · writes a plain-Hindi explanation with a numbers check · speaks it aloud (macOS Hindi voice)</p>
+          </div>
+          <div class="card" style="background:#9cce7d;">
+            <h3>Fixed rules do</h3>
+            <p>Six-question triage · shares under s.108 from versioned YAML · paper checks + name matching (transliteration/rapidfuzz) · approval gate + consent state machine · form drafting · tracking · value maths</p>
+          </div>
+        </div>
+        <div class="s9-why"><b>Why “agentic”:</b> one case manager owns the file across weeks — picks the next step, the tool, and who must say yes. <b>AI reads and explains; plain code decides; the family approves.</b></div>
+        <div class="s9-card"><b>Why not just train officials?</b> Each knows only their piece; nobody owns the chain; no time per family; middlemen gain from confusion; cases fail on follow-through.</div>
+        <div class="s9-card"><b>Not field-tested yet:</b> no family, tehsil, bank or lawyer has used it. The pilot is where the routine-share hypothesis gets tested.</div>
+        <div class="s9-card s9-test"><b>Test:</b> time an operator with and without the tool <b>[TO VALIDATE]</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="hills"><svg viewBox="0 0 1920 200" preserveAspectRatio="none"><path fill="#7cbf4f" d="M0 92 C 300 28 610 118 940 78 S 1540 26 1920 78 L1920 200 L0 200 Z"/><path fill="#3f7a37" d="M0 138 C 380 88 700 168 1120 128 S 1690 98 1920 128 L1920 200 L0 200 Z"/></svg></div>
+</section>
+
+<!-- ===================== SLIDE 10 ===================== -->
+<section class="slide" data-n="10">
+  <div class="stage">
+    <div class="kicker">How it’s built</div>
+    <h1>AI reads and explains. Plain code decides.</h1>
+    <div class="s10-cols">
+      <div class="s10-flow">
+        <div class="f10">Operator web app (phone or desktop)</div>
+        <div class="s3-down">↓</div>
+        <div class="f10"><b>Front door:</b> FastAPI — sign-in, case API, heir links + one-time codes</div>
+        <div class="s3-down">↓</div>
+        <div class="f10 dark"><b>Case manager:</b> one file for weeks; picks the next step, the tool, who must say yes</div>
+        <div class="s3-down">↓</div>
+        <div class="f10 mustard"><b>Tools:</b> two readers · name matcher · rules · paper checks · form maker · tracker · value engine</div>
+        <div class="s3-down">↓</div>
+        <div class="f10 rust"><b>Approval gate + an event log that can’t be edited or deleted</b></div>
+        <div class="s3-down">↓</div>
+        <div class="f10 green"><b>Storage:</b> SQLite + encrypted files (SQLModel)</div>
+      </div>
+      <div class="s10-right card">
+        <table class="build">
+          <thead><tr><th>Step</th><th>What does the work (actual prototype stack)</th></tr></thead>
+          <tbody>
+            <tr><td>Read</td><td>Groq vision <b>qwen/qwen3.8-27b</b> + <b>Tesseract 5</b> / OpenCV scanner, compared field by field; Pydantic schema checks</td></tr>
+            <tr><td>Explain</td><td>Groq <b>gpt-oss-120b</b> with a numbers check, fixed Hindi sentences otherwise; <b>macOS Hindi voice</b> (offline); optional gTTS</td></tr>
+            <tr><td>Triage</td><td>Fixed questions → tier by Python code; family tree + share rules in YAML (<b>up_v1.yaml</b>, versioned, clause-cited)</td></tr>
+            <tr><td>Prepare</td><td>Transliteration + <b>rapidfuzz</b> for Hindi↔Latin names; fixed <b>Jinja2</b> templates → PDF (<b>WeasyPrint</b>); heir consent links + OTP</td></tr>
+            <tr><td>Track</td><td>20-state machine, 29 allowed moves; SQLite event log; late-stage alert + drafted follow-up letter</td></tr>
+            <tr><td>Value</td><td>Python value engine: base, weighted range, Low/Medium/High confidence, printed reasons (numpy/YAML config)</td></tr>
+          </tbody>
+        </table>
+        <p class="build-note"><b>Also real:</b> React + TypeScript + Vite + Tailwind + TanStack Query frontend · Fernet-encrypted photos, PDFs and voice files · GPS stripped from photos · only last 4 Aadhaar digits kept.</p>
+        <div class="evidence"><b>Measured, 15 Dec 2026:</b> 24/24 made-up photos read live · 351 values: both readers compared → 290 filled in, all right · 61 sent to a person · 0 wrong values passed unchecked · <b>426 automated tests passing</b>.</div>
+        <p class="stackline"><b>Production path, deliberately not built:</b> Postgres, durable workflow engine, task queue, vector index for citations, Bhashini voice. Simulated adapters: land-record lookup, tehsil filing, status feed, OTP/SMS, WhatsApp, bank receipt.</p>
+      </div>
+    </div>
+  </div>
+  <div class="hills"><svg viewBox="0 0 1920 200" preserveAspectRatio="none"><path fill="#7cbf4f" d="M0 92 C 300 28 610 118 940 78 S 1540 26 1920 78 L1920 200 L0 200 Z"/><path fill="#3f7a37" d="M0 138 C 380 88 700 168 1120 128 S 1690 98 1920 128 L1920 200 L0 200 Z"/></svg></div>
+</section>
+
+<!-- ===================== SLIDE 11 ===================== -->
+<section class="slide" data-n="11">
+  <div class="stage">
+    <div class="kicker">Beyond the hackathon</div>
+    <h1>Every new state is a rule file, not a rebuild</h1>
+    <div class="growth">
+      <div class="grow"><h3>1 · Pilot</h3><p>1 tehsil, a few operators</p><p>Learn: is the case routine or a dispute?</p><p class="gate">Gate: cases finish, fewer rejections</p></div>
+      <div class="grow"><h3>2 · District</h3><p>CSCs and self-help groups</p><p>Learn: true cost per case</p><p class="gate">Gate: fee covers cost per case</p></div>
+      <div class="grow"><h3>3 · State</h3><p>Same law, more districts</p><p>Learn: will a bank lend on the dossier?</p><p class="gate">Gate: a lender agrees to pay</p></div>
+      <div class="grow"><h3>4 · New states</h3><p>New rules, forms, language</p><p>Learn: cost of a new rule book and language</p><p class="gate">Gate: lawyer-checked rules</p></div>
+    </div>
+    <div class="s11-cols">
+      <div class="pay">
+        <h3>Who pays — all [TO VALIDATE]</h3>
+        <p><b>Now:</b> family’s small fixed fee, shared with the operator</p>
+        <p><b>Next:</b> banks / NBFCs pay per bank-ready file</p>
+        <p><b>Later:</b> state or livelihood programmes sponsor families who can’t pay</p>
+      </div>
+      <div class="last">
+        <h3>Why it lasts</h3>
+        <p>Existing local operators: no branches of our own; operators are repeat users</p>
+        <p>Reader, case manager, tracker and approval gate are reused; new states add a rule file, forms and language</p>
+        <p>One village’s cases build local sales data for valuations</p>
+      </div>
+    </div>
+    <div class="sustain">Sustainability test: fee per case &gt; AI + messaging + storage + operator share + support</div>
+    <div class="prod"><b>Production path, deliberately not built:</b> Postgres, a durable workflow engine, a task queue, a vector index for citations, Bhashini voice. The prototype uses SQLite, a 20-state machine, YAML rules and the macOS Hindi voice.</div>
+    <div class="s11-note">Nothing here has been field-tested yet. These are gates to pass, not forecast revenue.</div>
+  </div>
+  <div class="hills"><svg viewBox="0 0 1920 200" preserveAspectRatio="none"><path fill="#7cbf4f" d="M0 92 C 300 28 610 118 940 78 S 1540 26 1920 78 L1920 200 L0 200 Z"/><path fill="#3f7a37" d="M0 138 C 380 88 700 168 1120 128 S 1690 98 1920 128 L1920 200 L0 200 Z"/></svg></div>
+</section>
+
+<!-- ===================== SLIDE 12 ===================== -->
+<section class="slide" data-n="12">
+  <div class="stage">
+    <div class="head">
+      <div class="kicker">Demo · business model · why us</div>
+      <h1>What you’ll see, and how it pays</h1>
+    </div>
+    <div class="demoflow">
+      <div class="dbox">Messy land record</div><div class="arrow">→</div>
+      <div class="dbox">Mistakes found</div><div class="arrow">→</div>
+      <div class="dbox">Tier picked</div><div class="arrow">→</div>
+      <div class="dbox">Draft + consent</div><div class="arrow">→</div>
+      <div class="dbox">Stages tracked in 2 min</div><div class="arrow">→</div>
+      <div class="dbox">Value range + confidence</div><div class="arrow">→</div>
+      <div class="dbox g">Bank file</div>
+    </div>
+    <div class="real-sim">
+      <div class="real card">
+        <h3>Real in the demo</h3>
+        <p>Photo reader · name matcher · tier rules · share rules · value engine · form drafting · approval gate · 426 tests</p>
+      </div>
+      <div class="sim">
+        <h3>SIMULATED (allowed, disclosed)</h3>
+        <p>Land record lookup · tehsil filing · status updates (one delay) · bank receipt · OTP and WhatsApp. These systems have no live connection. No field test yet.</p>
+      </div>
+    </div>
+    <div class="revline">
+      <div class="rbox2">Family</div>
+      <div class="conn">fixed fee →</div>
+      <div class="rbox2">Operator</div>
+      <div class="conn">uses →</div>
+      <div class="rbox2 dark">Khata Saathi</div>
+      <div class="conn">bank file →</div>
+      <div class="rbox2">Bank</div>
+      <div class="grow1"></div>
+      <div class="rbox2" style="background:var(--mustard)">Banks / NBFCs pay per bank-ready file [TO VALIDATE]</div>
+    </div>
+    <p class="revnow"><b>Revenue plan:</b> per-case fee shared with the operator <b>[FEE TO VALIDATE]</b>. Later: banks and NBFCs pay per bank-ready file.</p>
+    <div class="why">
+      <span class="wchip">Triage first</span>
+      <span class="wchip">Carries the case end to end</span>
+      <span class="wchip">Catches rejections early</span>
+      <span class="wchip">Private remote consent</span>
+      <span class="wchip">Careful value + confidence</span>
+      <span class="wchip">Knows where to stop</span>
+    </div>
+    <div class="teamline">Team Git Pull and Prey · Srishti · Saanvie Yadav · Aditee Swaroop</div>
+    <div class="s12-foot">
+      <span><b>Repo:</b> github.com/aditee-eng/khata-saathi</span>
+      <span><b>Guided walkthrough:</b> walkthrough-omega-one.vercel.app</span>
+      <span>Made-up demo data · not legal or financial advice</span>
+    </div>
+  </div>
+  <div class="hills"><svg viewBox="0 0 1920 200" preserveAspectRatio="none"><path fill="#7cbf4f" d="M0 92 C 300 28 610 118 940 78 S 1540 26 1920 78 L1920 200 L0 200 Z"/><path fill="#3f7a37" d="M0 138 C 380 88 700 168 1120 128 S 1690 98 1920 128 L1920 200 L0 200 Z"/></svg></div>
+</section>
+
+<script>
+  const n = new URLSearchParams(location.search).get('slide');
+  const slides = [...document.querySelectorAll('.slide')];
+  slides.forEach(s => {
+    if (!n || s.dataset.n === n) s.classList.add('on');
+  });
+</script>
+</body>
+</html>

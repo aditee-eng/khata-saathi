@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Khata Saathi — sample case list</title>
+<style>
+  @font-face { font-family: "Baloo 2"; src: url("../walkthrough/assets/fonts/baloo-2-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: block; }
+  @font-face { font-family: "Baloo 2"; src: url("../walkthrough/assets/fonts/baloo-2-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: block; }
+  @font-face { font-family: "Baloo 2"; src: url("../walkthrough/assets/fonts/baloo-2-devanagari-700-normal.woff2") format("woff2"); font-weight: 700; font-display: block; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+  @font-face { font-family: "Montserrat"; src: url("../walkthrough/assets/fonts/montserrat-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: block; }
+  @font-face { font-family: "Montserrat"; src: url("../walkthrough/assets/fonts/montserrat-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: block; }
+  @font-face { font-family: "Montserrat"; src: url("../walkthrough/assets/fonts/montserrat-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: block; }
+
+  :root {
+    --paper: #fdf5e6;
+    --paper-2: #f6eedb;
+    --ink: #3a2326;
+    --green: #2f613c;
+    --green-deep: #255437;
+    --rust: #b83b26;
+    --sun: #f3b94c;
+    --sky: #d3e5f0;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; margin: 0; overflow: hidden; }
+  body {
+    background: var(--sky);
+    background-image: radial-gradient(rgba(58,35,38,.10) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font-family: "Montserrat", system-ui, sans-serif;
+    padding: 42px 48px 34px;
+    display: flex; flex-direction: column;
+  }
+  .top { display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid var(--ink); padding-bottom: 13px; }
+  .brand { display: flex; align-items: baseline; gap: 14px; }
+  .brand b { font-family: "Baloo 2", sans-serif; font-weight: 700; color: var(--green); font-size: 34px; line-height: 1; }
+  .brand span { font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; opacity: .7; }
+  .tag { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; border: 2px solid var(--ink); background: var(--sun); padding: 5px 10px; }
+  .tag--rust { background: var(--rust); color: var(--paper); }
+
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding: 25px 0 20px; }
+  .kicker { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--rust); margin: 0 0 8px; }
+  h1 { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 63px; line-height: .95; letter-spacing: -.015em; margin: 0; }
+  h1 .yes { color: var(--green); }
+  h1 .no { color: var(--rust); }
+  .sub { max-width: 560px; font-size: 16px; line-height: 1.55; margin: 0 0 7px; }
+  .sub b { font-weight: 700; }
+
+  .grid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 18px; }
+  .card {
+    position: relative; background: var(--paper); border: 2.5px solid var(--ink);
+    border-radius: 15px; box-shadow: 7px 7px 0 var(--ink);
+    padding: 18px 20px 16px; display: flex; flex-direction: column; min-height: 0;
+  }
+  .card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .case-no { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .62; }
+  .verdict { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 27px; line-height: 1; padding: 5px 12px 4px; border: 2.5px solid var(--ink); border-radius: 4px; }
+  .verdict--yes { background: var(--green); color: var(--paper); }
+  .verdict--no { background: var(--rust); color: var(--paper); }
+  .card h2 { font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 29px; line-height: 1.03; margin: 12px 0 6px; color: var(--green-deep); }
+  .card p { margin: 0; font-size: 15px; line-height: 1.5; }
+  .card .tier { margin-top: auto; padding-top: 9px; border-top: 1.5px dashed rgba(58,35,38,.3); font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .card .tier b { color: var(--rust); }
+  .card--yes .tier b { color: var(--green); }
+  .card--no { background: #fff9ee; }
+  .card--no h2 { color: var(--ink); }
+  .card__stamp { position: absolute; right: 16px; bottom: 13px; font-family: var(--mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; opacity: .35; }
+
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 16px; border-top: 3px solid var(--ink); margin-top: 16px; }
+  .foot p { margin: 0; font-size: 14px; line-height: 1.45; }
+  .foot b { font-family: "Baloo 2", sans-serif; font-size: 20px; color: var(--rust); }
+  .foot .right { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; text-align: right; }
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><b lang="hi">खाता साथी</b><span>Khata Saathi · case manager</span></div>
+    <span class="tag tag--rust">Sample case list · made-up data</span>
+  </header>
+
+  <section class="head">
+    <div>
+      <p class="kicker">Six cases · one state · the machine decides</p>
+      <h1><span class="yes">Three can move.</span><br><span class="no">Three stop.</span></h1>
+    </div>
+    <p class="sub">A routine filing needs no argument. A settlement needs agreement. An objection or a will stops the file. <b>The AI never moves the case.</b></p>
+  </section>
+
+  <section class="grid">
+    <article class="card card--yes">
+      <div class="card__top"><span class="case-no">Case 01</span><span class="verdict verdict--yes">Yes</span></div>
+      <h2>Ram Pal's<br>0.8 hectares</h2>
+      <p>Widow, two sons, one unmarried daughter. Every heir answered this draft; a share-holder approved it.</p>
+      <div class="tier"><b>Tier 1 · routine</b> · bank file</div>
+    </article>
+
+    <article class="card card--yes">
+      <div class="card__top"><span class="case-no">Case 02</span><span class="verdict verdict--yes">Yes</span></div>
+      <h2>Only a<br>married daughter</h2>
+      <p>One heir, one share. No objection, no open paper problem, no one left out.</p>
+      <div class="tier"><b>Tier 1 · routine</b> · bank file</div>
+    </article>
+
+    <article class="card card--yes">
+      <div class="card__top"><span class="case-no">Case 03</span><span class="verdict verdict--yes">Yes</span></div>
+      <h2>Area differs<br>from the map</h2>
+      <p>Routine, with a survey check. 0.3500 + 0.2500 + 0.2000 = 0.8000, so the difference is recorded.</p>
+      <div class="tier"><b>Tier 1 · routine</b> · survey note</div>
+    </article>
+
+    <article class="card card--no">
+      <div class="card__top"><span class="case-no">Case 04</span><span class="verdict verdict--no">No</span></div>
+      <h2>A spoken split<br>from 2010</h2>
+      <p>A claimed family settlement. Nothing moves until the family agrees in free mediation.</p>
+      <div class="tier"><b>Tier 2 · settlement</b> · needs agreement</div>
+    </article>
+
+    <article class="card card--no">
+      <div class="card__top"><span class="case-no">Case 05</span><span class="verdict verdict--no">No</span></div>
+      <h2>Sunita<br>objects</h2>
+      <p>Her objection is recorded. Nothing is filed, and a later “agree” cannot erase it.</p>
+      <div class="tier"><b>Tier 3 · disagreement</b> · stopped</div>
+    </article>
+
+    <article class="card card--no">
+      <div class="card__top"><span class="case-no">Case 06</span><span class="verdict verdict--no">No</span></div>
+      <h2>A will<br>appears</h2>
+      <p>The record is no longer a simple succession. It goes to a lawyer, with free legal aid.</p>
+      <div class="tier"><b>Tier 4 · lawyer</b> · stopped</div>
+    </article>
+  </section>
+
+  <footer class="foot">
+    <p><b>One more: fraud suspected → Tier 4.</b> &nbsp;Knowing where to stop is the feature.</p>
+    <div class="right">426 automated tests<br>Guided prototype · not legal advice</div>
+  </footer>
+</body>
+</html>
