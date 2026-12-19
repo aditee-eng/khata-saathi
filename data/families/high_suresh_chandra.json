@@ -1,0 +1,78 @@
+{
+  "title": "High confidence · Suresh Chandra's 1.4 hectares",
+  "story": "Made-up case. Suresh Chandra died in 2020 without a will. Seven recent nearby sales give a high-confidence value range.",
+  "record": {
+    "village": "काल्पनिकनगर",
+    "khata_no": "00818",
+    "owners": [
+      {
+        "name": "सुरेश चन्द्र",
+        "father_name": "मोहनलाल",
+        "share": "1/1"
+      }
+    ],
+    "plots": [
+      {
+        "khasra_no": "721",
+        "area_ha": "0.8000"
+      },
+      {
+        "khasra_no": "722/1",
+        "area_ha": "0.6000"
+      }
+    ],
+    "total_area_ha": "1.4000",
+    "remarks": "सिंचित भूमि"
+  },
+  "holder": {
+    "name_hi": "सुरेश चन्द्र",
+    "gender": "male",
+    "died_on": "2020-09-12"
+  },
+  "people": [
+    {
+      "key": "geeta",
+      "name_hi": "गीता देवी",
+      "name_en": "Geeta Devi",
+      "relation": "wife"
+    },
+    {
+      "key": "rahul",
+      "name_hi": "राहुल",
+      "name_en": "Rahul",
+      "relation": "son"
+    },
+    {
+      "key": "nitin",
+      "name_hi": "नितिन",
+      "name_en": "Nitin",
+      "relation": "son"
+    },
+    {
+      "key": "anjali",
+      "name_hi": "अंजली",
+      "name_en": "Anjali",
+      "relation": "daughter",
+      "married": false
+    }
+  ],
+  "triage": {
+    "will": false,
+    "second_marriage_or_adoption": false,
+    "informal_sale": false,
+    "objection": false,
+    "informal_split": false,
+    "fraud_or_possession": false
+  },
+  "land": {
+    "irrigated": true,
+    "road_distance_m": 200,
+    "market_km": 4.0,
+    "use": "crops",
+    "local_prices_per_ha": [
+      1200000,
+      1300000
+    ]
+  },
+  "as_of": "2026-11-25"
+}

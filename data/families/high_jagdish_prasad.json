@@ -1,0 +1,75 @@
+{
+  "title": "High confidence · Jagdish Prasad's 0.9 hectares",
+  "story": "Made-up case. Jagdish Prasad died in 2023 without a will. Seven recent nearby sales give a high-confidence value range.",
+  "record": {
+    "village": "फसलपुर",
+    "khata_no": "00703",
+    "owners": [
+      {
+        "name": "जगदीश प्रसाद",
+        "father_name": "रघुनाथ प्रसाद",
+        "share": "1/1"
+      }
+    ],
+    "plots": [
+      {
+        "khasra_no": "641",
+        "area_ha": "0.9000"
+      }
+    ],
+    "total_area_ha": "0.9000",
+    "remarks": "सिंचित भूमि"
+  },
+  "holder": {
+    "name_hi": "जगदीश प्रसाद",
+    "gender": "male",
+    "died_on": "2023-06-18"
+  },
+  "people": [
+    {
+      "key": "sushma",
+      "name_hi": "सुष्मा देवी",
+      "name_en": "Sushma Devi",
+      "relation": "wife"
+    },
+    {
+      "key": "ankit",
+      "name_hi": "अंकित",
+      "name_en": "Ankit",
+      "relation": "son"
+    },
+    {
+      "key": "ritu",
+      "name_hi": "रीतू",
+      "name_en": "Ritu",
+      "relation": "daughter",
+      "married": false
+    },
+    {
+      "key": "kavita",
+      "name_hi": "कविता",
+      "name_en": "Kavita",
+      "relation": "daughter",
+      "married": false
+    }
+  ],
+  "triage": {
+    "will": false,
+    "second_marriage_or_adoption": false,
+    "informal_sale": false,
+    "objection": false,
+    "informal_split": false,
+    "fraud_or_possession": false
+  },
+  "land": {
+    "irrigated": true,
+    "road_distance_m": 320,
+    "market_km": 5.0,
+    "use": "crops",
+    "local_prices_per_ha": [
+      1420000,
+      1540000
+    ]
+  },
+  "as_of": "2026-11-25"
+}

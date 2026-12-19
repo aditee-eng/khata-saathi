@@ -1,0 +1,78 @@
+{
+  "title": "High confidence · Rameshwar Singh's 1.2 hectares",
+  "story": "Made-up case. Rameshwar Singh died in 2022 without a will. Seven recent nearby sales give a high-confidence value range.",
+  "record": {
+    "village": "समृद्धिपुर",
+    "khata_no": "00611",
+    "owners": [
+      {
+        "name": "रामेश्वर सिंह",
+        "father_name": "भोलानाथ सिंह",
+        "share": "1/1"
+      }
+    ],
+    "plots": [
+      {
+        "khasra_no": "411",
+        "area_ha": "0.7000"
+      },
+      {
+        "khasra_no": "412/1",
+        "area_ha": "0.5000"
+      }
+    ],
+    "total_area_ha": "1.2000",
+    "remarks": "सिंचित भूमि"
+  },
+  "holder": {
+    "name_hi": "रामेश्वर सिंह",
+    "gender": "male",
+    "died_on": "2022-02-10"
+  },
+  "people": [
+    {
+      "key": "kamla",
+      "name_hi": "कमला देवी",
+      "name_en": "Kamla Devi",
+      "relation": "wife"
+    },
+    {
+      "key": "deepak",
+      "name_hi": "दीपक",
+      "name_en": "Deepak",
+      "relation": "son"
+    },
+    {
+      "key": "amit",
+      "name_hi": "अमित",
+      "name_en": "Amit",
+      "relation": "son"
+    },
+    {
+      "key": "neha",
+      "name_hi": "नेहा",
+      "name_en": "Neha",
+      "relation": "daughter",
+      "married": false
+    }
+  ],
+  "triage": {
+    "will": false,
+    "second_marriage_or_adoption": false,
+    "informal_sale": false,
+    "objection": false,
+    "informal_split": false,
+    "fraud_or_possession": false
+  },
+  "land": {
+    "irrigated": true,
+    "road_distance_m": 250,
+    "market_km": 4.5,
+    "use": "crops",
+    "local_prices_per_ha": [
+      1240000,
+      1360000
+    ]
+  },
+  "as_of": "2026-11-25"
+}

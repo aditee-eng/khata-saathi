@@ -1,0 +1,78 @@
+{
+  "title": "High confidence · Manmohan Yadav's 1.6 hectares",
+  "story": "Made-up case. Manmohan Yadav died in 2021 without a will. Seven recent nearby sales give a high-confidence value range.",
+  "record": {
+    "village": "हरितपुरा",
+    "khata_no": "00624",
+    "owners": [
+      {
+        "name": "मनमोहन यादव",
+        "father_name": "रामनाथ यादव",
+        "share": "1/1"
+      }
+    ],
+    "plots": [
+      {
+        "khasra_no": "512",
+        "area_ha": "0.9000"
+      },
+      {
+        "khasra_no": "513/2",
+        "area_ha": "0.7000"
+      }
+    ],
+    "total_area_ha": "1.6000",
+    "remarks": "सिंचित भूमि"
+  },
+  "holder": {
+    "name_hi": "मनमोहन यादव",
+    "gender": "male",
+    "died_on": "2021-11-05"
+  },
+  "people": [
+    {
+      "key": "sharda",
+      "name_hi": "शारदा देवी",
+      "name_en": "Sharda Devi",
+      "relation": "wife"
+    },
+    {
+      "key": "ravi",
+      "name_hi": "रवि",
+      "name_en": "Ravi",
+      "relation": "son"
+    },
+    {
+      "key": "vikas",
+      "name_hi": "विकास",
+      "name_en": "Vikas",
+      "relation": "son"
+    },
+    {
+      "key": "priya",
+      "name_hi": "प्रिया",
+      "name_en": "Priya",
+      "relation": "daughter",
+      "married": false
+    }
+  ],
+  "triage": {
+    "will": false,
+    "second_marriage_or_adoption": false,
+    "informal_sale": false,
+    "objection": false,
+    "informal_split": false,
+    "fraud_or_possession": false
+  },
+  "land": {
+    "irrigated": true,
+    "road_distance_m": 180,
+    "market_km": 3.5,
+    "use": "crops",
+    "local_prices_per_ha": [
+      1080000,
+      1170000
+    ]
+  },
+  "as_of": "2026-11-25"
+}
